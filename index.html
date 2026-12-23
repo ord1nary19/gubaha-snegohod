@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Снегоходные туры в Губахе — Гора Крестовая, Ладейный лог и «Сердце Пармы»</title>
+  <meta name="description" content="Прокат снегоходов в Губахе: маршруты на гору Крестовую (471 м), Ладейную гору, пещеру со сталагмитами и карстовую воронку. Старт с ул. Тюленина, 32. От 3 000 ₽." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2313222E'/%3E%3Cpath d='M12 46L28 20L38 35L44 26L54 46H12Z' fill='none' stroke='%23E05A2B' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 18L9.5 7.5L14 14L17 10L21 18H3Z" stroke="#E05A2B" stroke-width="2.1" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6.5" r="1.7" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong data-bind="brandName">ЭСКАРП · Губаха</strong>
+          <small data-bind="startAddr">Старт: ул. Тюленина, 32</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#tours">Маршруты</a>
+        <a href="#explorer">Точки и высоты</a>
+        <a href="#booking">Расчёт и бронь</a>
+        <a href="#gallery">Живые фото</a>
+        <a href="#gear">Как одеться</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+79526462424" class="header-phone js-phone-link" data-bind="phoneDisplay">8 952 646-24-24</a>
+        <a href="#booking" class="btn btn--accent btn--sm">Забронировать</a>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#tours">3 маршрута и цены</a>
+        <a href="#explorer">Интерактивные точки маршрута</a>
+        <a href="#booking">Калькулятор и бронь</a>
+        <a href="#gallery">Реальные фото с трасс</a>
+        <a href="#gear">Как одеться по погоде</a>
+        <a href="#location">Точка старта на карте</a>
+        <a href="tel:+79526462424" class="btn btn--accent js-phone-link">Позвонить: <span data-bind="phoneDisplay">8 952 646-24-24</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__backdrop">
+        <img src="hero-crest.jpg" alt="Вершина горы Крестовой в Губахе — снегоходные туры" class="hero__bg-img" width="1280" height="960" />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <div class="hero-tags">
+            <span class="hero-tag hero-tag--fire">Зимний сезон · Губаха</span>
+            <span class="hero-tag">Гора Крестовая · 471,3 м</span>
+            <span class="hero-tag">Места съёмок «Сердца Пармы»</span>
+          </div>
+
+          <h1 class="hero__title">
+            Снегоходные туры по сказочной тайге и вершинам <span class="text-ember">Губахи</span>
+          </h1>
+
+          <p class="hero__lead">
+            Прокатимся по хребту Рудянский спой, спустимся в карстовый Ладейный лог, заглянем в пещеру со сталагмитами и увидим долину Косьвы с высоты скал. Подойдёт даже новичкам — всё покажем и сопроводим.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#booking" class="btn btn--accent btn--lg">
+              <span>Рассчитать и забронировать</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#explorer" class="btn btn--glass btn--lg">Смотреть точки маршрута</a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="hero-stat">
+              <strong data-price="tour1">от 3 000 ₽</strong>
+              <span>За 1 снегоход (до 2 чел.)</span>
+            </div>
+            <div class="hero-stat">
+              <strong>10 – 28 км</strong>
+              <span>3 маршрута на 1, 2 или 3 часа</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Тюленина, 32</strong>
+              <span>Удобный старт и финиш</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE POV PREVIEW CARD -->
+        <aside class="hero-pov">
+          <div class="hero-pov__media">
+            <img src="pov-trail.jpg" alt="Вид с руля снегохода в заснеженной тайге Губахи" width="600" height="750" />
+            <span class="hero-pov__badge">Реальный кадр с нашего маршрута</span>
+          </div>
+          <div class="hero-pov__body">
+            <div class="hero-pov__row">
+              <span>За рулём сможете сами</span>
+              <strong>Права не нужны</strong>
+            </div>
+            <p>Перед выездом проводим понятный инструктаж, подбираем темп под компанию и едем с гидом. Можно вдвоём на одном снегоходе (до 150 кг).</p>
+            <a href="#tours" class="hero-pov__link">Выбрать свой тур ↓</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 TOURS SECTION -->
+    <section class="section" id="tours">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">3 проверенных маршрута</span>
+          <h2>Выберите продолжительность вашего приключения</h2>
+          <p>Все маршруты стартуют и финишируют с ул. Тюленина, 32. На одном снегоходе могут ехать двое (общий вес до 150 кг).</p>
+        </div>
+
+        <div class="tours-grid">
+          <!-- TOUR 1 -->
+          <article class="tour-card">
+            <div class="tour-card__media">
+              <img src="pov-trail.jpg" alt="Часовой тур на гору Крестовую и по сказочному лесу" loading="lazy" />
+              <span class="tour-chip">Начальный уровень</span>
+              <span class="tour-dist">до 10 км · 1 час</span>
+            </div>
+            <div class="tour-card__body">
+              <div class="tour-card__title-row">
+                <h3>Часовой тур</h3>
+                <strong class="tour-price" data-bind-price="tour1">3 000 ₽</strong>
+              </div>
+              <p class="tour-card__sub">Идеальное первое знакомство со снегоходом и главными видами Губахи.</p>
+              <ul class="tour-points">
+                <li>Гора Крестовая — вершина 471,3 м над уровнем моря</li>
+                <li>Северное окончание хребта Рудянский спой</li>
+                <li>Прогулка по заснеженному сказочному лесу</li>
+              </ul>
+              <div class="tour-card__meta">
+                <span>Доплата за пассажира: <strong data-bind-price="pass1">+500 ₽</strong></span>
+              </div>
+              <button type="button" class="btn btn--outline btn--full js-pick-tour" data-tour="tour1">
+                Выбрать часовой тур
+              </button>
+            </div>
+          </article>
+
+          <!-- TOUR 2 (POPULAR) -->
+          <article class="tour-card tour-card--featured">
+            <div class="tour-card__media">
+              <img src="kosva-panorama.jpg" alt="Двухчасовой тур на Ладейную гору, Косьву и в пещеру" loading="lazy" />
+              <span class="tour-chip tour-chip--fire">Хит среди гостей</span>
+              <span class="tour-dist">до 18 км · 2 часа</span>
+            </div>
+            <div class="tour-card__body">
+              <div class="tour-card__title-row">
+                <h3>Двухчасовой тур</h3>
+                <strong class="tour-price" data-bind-price="tour2">6 000 ₽</strong>
+              </div>
+              <p class="tour-card__sub">Легендарные скалы «Сердца Пармы», крутой лесной спуск и настоящая пещера со сталагмитами.</p>
+              <ul class="tour-points">
+                <li>Гора Крестовая (471,3 м) и хребет Рудянский спой</li>
+                <li>Крутой спуск через сказочный лес в Ладейный лог (12 км)</li>
+                <li>Ладейная гора: отвесные скалы 20–40 м над Косьвой</li>
+                <li>Посещение просторной Пещеры Ладейной со сталагмитами</li>
+              </ul>
+              <div class="tour-card__meta">
+                <span>Доплата за пассажира: <strong data-bind-price="pass2">+1 000 ₽</strong></span>
+              </div>
+              <button type="button" class="btn btn--accent btn--full js-pick-tour" data-tour="tour2">
+                Выбрать 2-часовой тур
+              </button>
+            </div>
+          </article>
+
+          <!-- TOUR 3 -->
+          <article class="tour-card">
+            <div class="tour-card__media">
+              <img src="karst-crater.jpg" alt="Трёхчасовой тур до гигантской Карстовой воронки в Ладейном логу" loading="lazy" />
+              <span class="tour-chip">Максимум эмоций</span>
+              <span class="tour-dist">до 28 км · 3 часа</span>
+            </div>
+            <div class="tour-card__body">
+              <div class="tour-card__title-row">
+                <h3>Трёхчасовой тур</h3>
+                <strong class="tour-price" data-bind-price="tour3">7 900 ₽</strong>
+              </div>
+              <p class="tour-card__sub">Большая экспедиция по всему Ладейному логу до гигантской Карстовой воронки 122 метра.</p>
+              <ul class="tour-points">
+                <li>Вся программа 2-часового тура (Крестовая, Ладейная, пещера)</li>
+                <li>Проход вдоль всего карстового Ладейного лога</li>
+                <li>Российская пещера (заглянем по желанию)</li>
+                <li>Карстовая воронка: 122 м в диаметре и 38 м в глубину</li>
+                <li>Возвращение со спусками и подъёмами по Рудянскому хребту</li>
+              </ul>
+              <div class="tour-card__meta">
+                <span>Доплата за пассажира: <strong data-bind-price="pass3">+1 000 ₽</strong></span>
+              </div>
+              <button type="button" class="btn btn--outline btn--full js-pick-tour" data-tour="tour3">
+                Выбрать 3-часовой тур
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ROUTE & ALTITUDE EXPLORER -->
+    <section class="section section--dark" id="explorer">
+      <div class="container">
+        <div class="explorer-head">
+          <div>
+            <span class="section-kicker section-kicker--light">Интерактивная карта маршрута</span>
+            <h2>Что именно вы увидите на трассе — нажимайте на точки</h2>
+            <p>Переключайте тур сверху и кликайте по ключевым локациям: увидите реальные фото с маршрута, высоты и факты.</p>
+          </div>
+          <div class="explorer-tabs" id="explorerTourTabs" role="tablist" aria-label="Выбор тура на карте">
+            <button type="button" role="tab" aria-selected="false" class="exp-tab" data-exp-tour="tour1">1 час · 10 км</button>
+            <button type="button" role="tab" aria-selected="true" class="exp-tab is-active" data-exp-tour="tour2">2 часа · 18 км</button>
+            <button type="button" role="tab" aria-selected="false" class="exp-tab" data-exp-tour="tour3">3 часа · 28 км</button>
+          </div>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="route-track" id="routeTrack">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <div class="route-preview" id="routePreview">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART CALCULATOR & INSTANT BOOKING -->
+    <section class="section section--tinted" id="booking">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="section-kicker">Расчёт за 20 секунд</span>
+          <h2>Рассчитайте стоимость заезда и забронируйте время</h2>
+          <p>Укажите тур, число снегоходов и пассажиров — сумма посчитается точно, без скрытых доплат.</p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="calc-card">
+            <div class="calc-block">
+              <span class="calc-label">1. Выберите тур</span>
+              <div class="tour-pills" id="calcTourPills">
+                <button type="button" class="tour-pill" data-tour="tour1">
+                  <strong>1 час · 10 км</strong>
+                  <span data-bind-price="tour1">3 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill is-active" data-tour="tour2">
+                  <strong>2 часа · 18 км</strong>
+                  <span data-bind-price="tour2">6 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill" data-tour="tour3">
+                  <strong>3 часа · 28 км</strong>
+                  <span data-bind-price="tour3">7 900 ₽</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-counters">
+              <div class="counter-box">
+                <div>
+                  <strong>Количество снегоходов</strong>
+                  <small>В каждый помещается до 2 чел.</small>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" id="sledMinus" aria-label="Уменьшить количество снегоходов">−</button>
+                  <span class="stepper__val" id="sledCount">1</span>
+                  <button type="button" class="stepper__btn" id="sledPlus" aria-label="Увеличить количество снегоходов">+</button>
+                </div>
+              </div>
+
+              <div class="counter-box">
+                <div>
+                  <strong>Дополнительные пассажиры</strong>
+                  <small id="passRateHint">Доплата +1 000 ₽ за каждого пассажира</small>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" id="passMinus" aria-label="Уменьшить количество пассажиров">−</button>
+                  <span class="stepper__val" id="passCount">0</span>
+                  <button type="button" class="stepper__btn" id="passPlus" aria-label="Увеличить количество пассажиров">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="weight-notice">
+              <span class="weight-notice__ico" aria-hidden="true">i</span>
+              <p><strong>Правило комфорта и безопасности:</strong> на одном снегоходе могут ехать до 2 человек, общий вес — <strong>не более 150 кг</strong>. На 2- и 3-часовых маршрутах для Пещеры Ладейной пригодится фонарик.</p>
+            </div>
+
+            <div class="calc-block">
+              <span class="calc-label">2. Удобная дата и время старта</span>
+              <div class="datetime-row">
+                <label class="input-wrap">
+                  <span>Дата</span>
+                  <input type="date" id="bookDate" />
+                </label>
+                <label class="input-wrap">
+                  <span>Время старта</span>
+                  <select id="bookTime">
+                    <option value="10:00 (Утро)">10:00 — Утренний выезд</option>
+                    <option value="12:00 (День)" selected>12:00 — Дневной выезд</option>
+                    <option value="14:00 (День)">14:00 — После обеда</option>
+                    <option value="16:00 (Закат)">16:00 — На закат</option>
+                    <option value="Согласуем по телефону">Другое (согласуем)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-extras">
+              <label class="check-chip">
+                <input type="checkbox" id="optBeginner" />
+                <span>Едем впервые (нужен спокойный темп)</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" id="optCave" checked />
+                <span>Хотим зайти в Пещеру Ладейную</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- BOOKING SUMMARY & DISPATCH -->
+          <div class="summary-card">
+            <div class="summary-card__top">
+              <span class="summary-kicker">Итого за прогулку</span>
+              <div class="summary-total" id="calcTotal">6 000 ₽</div>
+              <p class="summary-breakdown" id="calcBreakdown">1 снегоход × 6 000 ₽ · Двухчасовой тур (до 18 км)</p>
+            </div>
+
+            <form id="bookingForm" class="booking-form" novalidate>
+              <label class="dark-field">
+                <span>Ваше имя</span>
+                <input type="text" id="guestName" placeholder="Например, Алексей" autocomplete="given-name" required />
+              </label>
+
+              <label class="dark-field">
+                <span>Телефон для подтверждения</span>
+                <input type="tel" id="guestPhone" placeholder="+7 (999) 000-00-00" autocomplete="tel" required />
+              </label>
+
+              <button type="submit" class="btn btn--accent btn--full btn--lg">
+                Сформировать бронь и связаться
+              </button>
+
+              <div class="quick-channels">
+                <a href="tel:+79526462424" class="channel-btn js-phone-link">Позвонить</a>
+                <a href="https://t.me/+79526462424" class="channel-btn js-tg-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://vk.com/club212830117" class="channel-btn js-vk-link" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+              </div>
+            </form>
+
+            <div class="booking-ready" id="bookingReady" hidden>
+              <div class="booking-ready__head">
+                <span class="ready-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Заявка сформирована и скопирована!</strong>
+                  <span>Отправьте её удобным способом (MAX, Telegram, ВК) или просто позвоните — подтвердим свободные снегоходы.</span>
+                </div>
+              </div>
+              <pre class="ready-preview" id="readyPreview"></pre>
+              <div class="ready-actions">
+                <a href="tel:+79526462424" class="btn btn--accent btn--full js-phone-link">Позвонить: <span data-bind="phoneDisplay">8 952 646-24-24</span></a>
+                <div class="ready-row">
+                  <a href="https://t.me/+79526462424" class="btn btn--glass btn--full js-tg-link" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+                  <a href="https://vk.com/club212830117" class="btn btn--glass btn--full js-vk-link" target="_blank" rel="noopener noreferrer">Открыть ВК</a>
+                </div>
+                <button type="button" class="link-light" id="copyBookingAgain">Скопировать текст брони для MAX ещё раз</button>
+                <button type="button" class="link-light" id="editBookingBtn">← Изменить параметры</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL PHOTO GALLERY WITH LIGHTBOX -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Без стоков и фотошопа</span>
+          <h2>Настоящие кадры с наших выездов в Губахе</h2>
+          <p>Нажмите на любое фото, чтобы открыть его во весь экран. Именно это вы увидите своими глазами.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <button type="button" class="gal-item gal-item--wide" data-gal="0">
+            <img src="kosva-panorama.jpg" alt="Вид с Ладейной горы на долину реки Косьвы" loading="lazy" />
+            <span>Панорама реки Косьвы с Ладейной горы</span>
+          </button>
+          <button type="button" class="gal-item" data-gal="1">
+            <img src="hero-crest.jpg" alt="Вершина горы Крестовой 471 м" loading="lazy" />
+            <span>Гора Крестовая · 471,3 м</span>
+          </button>
+          <button type="button" class="gal-item" data-gal="2">
+            <img src="pov-trail.jpg" alt="Лесная снегоходная тропа в Губахе" loading="lazy" />
+            <span>Сказочный хвойный лес</span>
+          </button>
+          <button type="button" class="gal-item" data-gal="3">
+            <img src="cave-ice.jpg" alt="Ледяные сталагмиты в Пещере Ладейной" loading="lazy" />
+            <span>Сталагмиты в Пещере Ладейной</span>
+          </button>
+          <button type="button" class="gal-item" data-gal="4">
+            <img src="karst-crater.jpg" alt="Карстовая воронка 122 метра в Ладейном логу" loading="lazy" />
+            <span>Карстовая воронка · 122 м</span>
+          </button>
+          <button type="button" class="gal-item" data-gal="5">
+            <img src="kosva-river.jpg" alt="Зимняя Косьва со скал — места съёмок Сердца Пармы" loading="lazy" />
+            <span>Места съёмок «Сердца Пармы»</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WEATHER GEAR CHECKLIST -->
+    <section class="section section--tinted" id="gear">
+      <div class="container">
+        <div class="gear-shell">
+          <div class="gear-copy">
+            <span class="section-kicker">Памятка для гостей</span>
+            <h2>Как одеться на снегоход по погоде в Губахе</h2>
+            <p>Выберите прогноз на день катания — подскажем, что взять с собой, чтобы на хребте было тепло и комфортно.</p>
+
+            <div class="weather-tabs" id="weatherTabs" role="tablist" aria-label="Погода на маршруте">
+              <button type="button" role="tab" aria-selected="true" class="weather-tab is-active" data-weather="mild">−5° … −12°C (Мягко)</button>
+              <button type="button" role="tab" aria-selected="false" class="weather-tab" data-weather="cold">−13° … −22°C (Мороз)</button>
+              <button type="button" role="tab" aria-selected="false" class="weather-tab" data-weather="wind">Снегопад и ветер</button>
+            </div>
+          </div>
+
+          <div class="gear-board" id="gearBoard">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION & CONTACTS -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="location-card">
+          <div class="location-card__copy">
+            <span class="section-kicker">Точка старта и финиша</span>
+            <h2>Губаха, <span data-bind="startAddrShort">ул. Тюленина, 32</span></h2>
+            <p>Удобный подъезд рядом с горнолыжным центром «Губаха». Можно приехать сразу после катания на лыжах или сноуборде — ждём по предварительной записи.</p>
+
+            <div class="loc-facts">
+              <div>
+                <span>Телефон / MAX / Telegram</span>
+                <a href="tel:+79526462424" class="loc-phone js-phone-link" data-bind="phoneDisplay">8 952 646-24-24</a>
+              </div>
+              <div>
+                <span>Группа ВКонтакте</span>
+                <a href="https://vk.com/club212830117" class="loc-link js-vk-link" target="_blank" rel="noopener noreferrer">Эскарп · Губаха</a>
+              </div>
+            </div>
+
+            <div class="loc-actions">
+              <a href="https://yandex.ru/maps/?text=%D0%93%D1%83%D0%B1%D0%B0%D1%85%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A2%D1%8E%D0%BB%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%2C%2032" class="btn btn--accent" target="_blank" rel="noopener noreferrer">
+                Открыть в Яндекс.Картах
+              </a>
+              <a href="https://2gis.ru/search/%D0%93%D1%83%D0%B1%D0%B0%D1%85%D0%B0%20%D0%A2%D1%8E%D0%BB%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%2032" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+                Открыть в 2ГИС
+              </a>
+            </div>
+          </div>
+
+          <div class="location-card__visual">
+            <img src="kosva-river.jpg" alt="Зимние виды Губахи и реки Косьвы" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong data-bind="brandName">ЭСКАРП · Губаха</strong>
+        <p>Снегоходные прогулки по горе Крестовой, Ладейному логу и окрестностям Губахи. Старт и финиш — <span data-bind="startAddrShort">ул. Тюленина, 32</span>.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#tours">Маршруты</a>
+        <a href="#booking">Бронь</a>
+        <a href="#gallery">Фото</a>
+        <button type="button" class="admin-trigger" id="openAdminBtn">Управление ценами</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE BAR -->
+  <div class="sticky-mobile">
+    <a href="#booking" class="btn btn--accent sticky-mobile__main">Забронировать тур</a>
+    <a href="tel:+79526462424" class="btn btn--dark sticky-mobile__call js-phone-link">Позвонить</a>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lightbox__backdrop" id="lbBackdrop"></div>
+    <button type="button" class="lightbox__close" id="lbClose" aria-label="Закрыть">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Следующее фото">›</button>
+  </div>
+
+  <!-- ADMIN MODAL (PIN 5959) -->
+  <div class="modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal__backdrop" id="adminBackdrop"></div>
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h3 id="adminModalTitle">Управление ценами и контактами</h3>
+        <button type="button" class="modal__close" id="closeAdminBtn" aria-label="Закрыть">×</button>
+      </div>
+
+      <div id="adminLockView">
+        <p class="modal__sub">Введите ПИН-код, чтобы обновить тарифы или контакты прямо с телефона.</p>
+        <div class="pin-row">
+          <input type="password" id="adminPinInput" inputmode="numeric" maxlength="6" placeholder="ПИН (по умолчанию 5959)" />
+          <button type="button" class="btn btn--accent" id="adminUnlockBtn">Войти</button>
+        </div>
+        <p class="pin-error" id="adminPinError" hidden>Неверный ПИН-код</p>
+      </div>
+
+      <form id="adminEditForm" hidden>
+        <div class="admin-grid">
+          <label class="modal-field">
+            <span>1 час (₽)</span>
+            <input type="number" id="cfgTour1" step="100" />
+          </label>
+          <label class="modal-field">
+            <span>Пассажир 1ч (₽)</span>
+            <input type="number" id="cfgPass1" step="100" />
+          </label>
+          <label class="modal-field">
+            <span>2 часа (₽)</span>
+            <input type="number" id="cfgTour2" step="100" />
+          </label>
+          <label class="modal-field">
+            <span>Пассажир 2ч (₽)</span>
+            <input type="number" id="cfgPass2" step="100" />
+          </label>
+          <label class="modal-field">
+            <span>3 часа (₽)</span>
+            <input type="number" id="cfgTour3" step="100" />
+          </label>
+          <label class="modal-field">
+            <span>Пассажир 3ч (₽)</span>
+            <input type="number" id="cfgPass3" step="100" />
+          </label>
+        </div>
+        <label class="modal-field">
+          <span>Телефон (отображение)</span>
+          <input type="text" id="cfgPhone" />
+        </label>
+        <label class="modal-field">
+          <span>Ссылка на MAX / Telegram (опционально)</span>
+          <input type="url" id="cfgTgUrl" />
+        </label>
+
+        <div class="admin-actions">
+          <button type="submit" class="btn btn--accent">Сохранить</button>
+          <button type="button" class="btn btn--outline" id="adminResetBtn">Сбросить</button>
+        </div>
+        <p class="admin-saved" id="adminSavedMsg" hidden>Цены и контакты обновлены!</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
