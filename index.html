@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Снегоходные туры в Губахе — Гора Крестовая, Ладейный лог и «Сердце Пармы»</title>
-  <meta name="description" content="Прокат снегоходов в Губахе: маршруты на гору Крестовую (471 м), Ладейную гору, пещеру со сталагмитами и карстовую воронку. Старт с ул. Тюленина, 32. От 3 000 ₽." />
+  <meta name="description" content="Прокат снегоходов в Губахе: маршруты на гору Крестовую (471,3 м), Ладейную гору, пещеру со сталагмитами и карстовую воронку. Подарочные сертификаты, живая погода, старт с ул. Тюленина, 32." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2313222E'/%3E%3Cpath d='M12 46L28 20L38 35L44 26L54 46H12Z' fill='none' stroke='%23E05A2B' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- HEADER -->
@@ -30,10 +30,11 @@
 
       <nav class="nav" aria-label="Навигация">
         <a href="#tours">Маршруты</a>
-        <a href="#explorer">Точки и высоты</a>
+        <a href="#explorer">Профиль высот</a>
         <a href="#booking">Расчёт и бронь</a>
-        <a href="#gallery">Живые фото</a>
-        <a href="#gear">Как одеться</a>
+        <a href="#gift" class="nav__gift">Сертификаты</a>
+        <a href="#gallery">Фото</a>
+        <a href="#gear">Погода</a>
       </nav>
 
       <div class="header__actions">
@@ -48,10 +49,11 @@
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="container mobile-menu__inner">
         <a href="#tours">3 маршрута и цены</a>
-        <a href="#explorer">Интерактивные точки маршрута</a>
+        <a href="#explorer">Интерактивный профиль высот</a>
         <a href="#booking">Калькулятор и бронь</a>
+        <a href="#gift">Конструктор подарочного сертификата</a>
         <a href="#gallery">Реальные фото с трасс</a>
-        <a href="#gear">Как одеться по погоде</a>
+        <a href="#gear">Живая погода и как одеться</a>
         <a href="#location">Точка старта на карте</a>
         <a href="tel:+79526462424" class="btn btn--accent js-phone-link">Позвонить: <span data-bind="phoneDisplay">8 952 646-24-24</span></a>
       </div>
@@ -59,17 +61,28 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO WITH LIVE GUBAKHA WEATHER + GENTLE SNOWFALL CANVAS -->
     <section class="hero">
       <div class="hero__backdrop">
         <img src="hero-crest.jpg" alt="Вершина горы Крестовой в Губахе — снегоходные туры" class="hero__bg-img" width="1280" height="960" />
         <div class="hero__scrim"></div>
+        <canvas id="snowCanvas" class="hero__snow" aria-hidden="true"></canvas>
       </div>
 
       <div class="container hero__inner">
         <div class="hero__copy">
+          <div class="hero-top-row">
+            <div class="live-weather" id="liveWeatherBadge" aria-live="polite">
+              <span class="live-weather__dot" aria-hidden="true"></span>
+              <span id="liveWeatherText">Губаха · загружаем погоду на хребте…</span>
+            </div>
+            <button type="button" class="snow-toggle" id="snowToggle" aria-pressed="true" title="Включить или выключить снег">
+              ❄ Снег
+            </button>
+          </div>
+
           <div class="hero-tags">
-            <span class="hero-tag hero-tag--fire">Зимний сезон · Губаха</span>
+            <span class="hero-tag hero-tag--fire">Сезон 2026/27 · Губаха</span>
             <span class="hero-tag">Гора Крестовая · 471,3 м</span>
             <span class="hero-tag">Места съёмок «Сердца Пармы»</span>
           </div>
@@ -79,7 +92,7 @@
           </h1>
 
           <p class="hero__lead">
-            Прокатимся по хребту Рудянский спой, спустимся в карстовый Ладейный лог, заглянем в пещеру со сталагмитами и увидим долину Косьвы с высоты скал. Подойдёт даже новичкам — всё покажем и сопроводим.
+            Прокатимся по хребту Рудянский спой, спустимся в карстовый Ладейный лог, заглянем в пещеру со сталагмитами и увидим долину Косьвы с высоты скал. Подойдёт даже новичкам — права не нужны, всё покажем и сопроводим.
           </p>
 
           <div class="hero__actions">
@@ -89,7 +102,7 @@
                 <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#explorer" class="btn btn--glass btn--lg">Смотреть точки маршрута</a>
+            <a href="#gift" class="btn btn--glass btn--lg">Сделать подарочный сертификат</a>
           </div>
 
           <div class="hero__stats">
@@ -108,19 +121,21 @@
           </div>
         </div>
 
-        <!-- LIVE POV PREVIEW CARD -->
+        <!-- LIVE POV PREVIEW CARD (properly framed trees + handlebars) -->
         <aside class="hero-pov">
           <div class="hero-pov__media">
             <img src="pov-trail.jpg" alt="Вид с руля снегохода в заснеженной тайге Губахи" width="600" height="750" />
-            <span class="hero-pov__badge">Реальный кадр с нашего маршрута</span>
+            <span class="hero-pov__badge">Реальный вид с руля на трассе</span>
           </div>
           <div class="hero-pov__body">
             <div class="hero-pov__row">
-              <span>За рулём сможете сами</span>
+              <span>Управлять сможете сами</span>
               <strong>Права не нужны</strong>
             </div>
-            <p>Перед выездом проводим понятный инструктаж, подбираем темп под компанию и едем с гидом. Можно вдвоём на одном снегоходе (до 150 кг).</p>
-            <a href="#tours" class="hero-pov__link">Выбрать свой тур ↓</a>
+            <p>Перед выездом проводим понятный инструктаж, подбираем темп под компанию и едем с гидом. Можно вдвоём на одном снегоходе (общий вес до 150 кг).</p>
+            <div class="hero-pov__foot">
+              <a href="#explorer" class="hero-pov__link">Проехать по профилю высот →</a>
+            </div>
           </div>
         </aside>
       </div>
@@ -138,7 +153,7 @@
         <div class="tours-grid">
           <!-- TOUR 1 -->
           <article class="tour-card">
-            <div class="tour-card__media">
+            <div class="tour-card__media tour-card__media--forest">
               <img src="pov-trail.jpg" alt="Часовой тур на гору Крестовую и по сказочному лесу" loading="lazy" />
               <span class="tour-chip">Начальный уровень</span>
               <span class="tour-dist">до 10 км · 1 час</span>
@@ -223,30 +238,57 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE ROUTE & ALTITUDE EXPLORER -->
+    <!-- INTERACTIVE 2D ELEVATION PROFILE + ROUTE EXPLORER -->
     <section class="section section--dark" id="explorer">
       <div class="container">
         <div class="explorer-head">
           <div>
-            <span class="section-kicker section-kicker--light">Интерактивная карта маршрута</span>
-            <h2>Что именно вы увидите на трассе — нажимайте на точки</h2>
-            <p>Переключайте тур сверху и кликайте по ключевым локациям: увидите реальные фото с маршрута, высоты и факты.</p>
+            <span class="section-kicker section-kicker--light">Интерактивный профиль высот · Урал</span>
+            <h2>Проедьте по маршруту на схеме хребта — кликайте по точкам</h2>
+            <p>Переключайте тур и смотрите реальный перепад высот от старта на Тюленина до вершины Крестовой (471,3 м), скал Ладейной горы и провала Карстовой воронки.</p>
           </div>
-          <div class="explorer-tabs" id="explorerTourTabs" role="tablist" aria-label="Выбор тура на карте">
+          <div class="explorer-tabs" id="explorerTourTabs" role="tablist" aria-label="Выбор тура на карте высот">
             <button type="button" role="tab" aria-selected="false" class="exp-tab" data-exp-tour="tour1">1 час · 10 км</button>
             <button type="button" role="tab" aria-selected="true" class="exp-tab is-active" data-exp-tour="tour2">2 часа · 18 км</button>
             <button type="button" role="tab" aria-selected="false" class="exp-tab" data-exp-tour="tour3">3 часа · 28 км</button>
           </div>
         </div>
 
-        <div class="explorer-grid">
-          <div class="route-track" id="routeTrack">
+        <!-- LIVE SVG ELEVATION PROFILE -->
+        <div class="elevation-card">
+          <div class="elevation-telemetry">
+            <div class="tele-item">
+              <span>Текущая точка</span>
+              <strong id="teleName">Ладейный лог и Ладейная гора</strong>
+            </div>
+            <div class="tele-item">
+              <span>Высота</span>
+              <strong id="teleAlt">395 м</strong>
+            </div>
+            <div class="tele-item">
+              <span>Дистанция</span>
+              <strong id="teleKm">14 км</strong>
+            </div>
+            <div class="tele-item">
+              <span>Рельеф</span>
+              <strong id="teleSlope">Скалы 20–40 м над Косьвой</strong>
+            </div>
+          </div>
+
+          <div class="elevation-svg-wrap" id="elevationSvgWrap">
             <!-- Rendered by app.js -->
           </div>
 
-          <div class="route-preview" id="routePreview">
-            <!-- Rendered by app.js -->
+          <div class="elevation-slider-row">
+            <span>Старт (0 км)</span>
+            <input type="range" id="routeScrubber" min="0" max="4" step="1" value="3" aria-label="Передвинуть маркер снегохода по маршруту" />
+            <span id="scrubberMaxLabel">18 км</span>
           </div>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="route-track" id="routeTrack"></div>
+          <div class="route-preview" id="routePreview"></div>
         </div>
       </div>
     </section>
@@ -397,8 +439,109 @@
       </div>
     </section>
 
+    <!-- UNIQUE FEATURE: LIVE GIFT CERTIFICATE BUILDER WITH PNG DOWNLOAD -->
+    <section class="section section--gift" id="gift">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Хит к Новому году и праздникам</span>
+          <h2>Создайте именной подарочный сертификат прямо сейчас</h2>
+          <p>Введите имя получателя и поздравление — сертификат соберётся на ваших глазах. Можно сразу скачать превью в PNG и оформить активацию за 2 минуты.</p>
+        </div>
+
+        <div class="gift-grid">
+          <div class="gift-controls">
+            <label class="input-wrap">
+              <span>Кому дарим? (имя на сертификате)</span>
+              <input type="text" id="giftRecipient" maxlength="32" value="Для Максима" placeholder="Например, Для Андрея" />
+            </label>
+
+            <div class="gift-block">
+              <span class="calc-label">Какой тур дарим?</span>
+              <div class="gift-tour-row" id="giftTourRow">
+                <button type="button" class="gift-pill" data-gtour="tour1">1 час · <span data-bind-price="tour1">3 000 ₽</span></button>
+                <button type="button" class="gift-pill is-active" data-gtour="tour2">2 часа · <span data-bind-price="tour2">6 000 ₽</span></button>
+                <button type="button" class="gift-pill" data-gtour="tour3">3 часа · <span data-bind-price="tour3">7 900 ₽</span></button>
+              </div>
+            </div>
+
+            <label class="check-chip gift-pass-chip">
+              <input type="checkbox" id="giftWithPass" />
+              <span>Включить место для второго пассажира (<strong id="giftPassPriceLabel">+1 000 ₽</strong>)</span>
+            </label>
+
+            <div class="gift-block">
+              <span class="calc-label">Подпись на сертификате</span>
+              <div class="gift-presets" id="giftPresets">
+                <button type="button" class="preset-chip is-active" data-wish="С Новым годом! За яркими эмоциями в тайге">С Новым годом!</button>
+                <button type="button" class="preset-chip" data-wish="С днём рождения! Покори вершины Губахи">С днём рождения!</button>
+                <button type="button" class="preset-chip" data-wish="Пора сменить город на зимнюю сказку Урала">За эмоциями!</button>
+              </div>
+              <input type="text" id="giftWish" class="gift-wish-input" maxlength="64" value="С Новым годом! За яркими эмоциями в тайге" />
+            </div>
+
+            <div class="gift-block">
+              <span class="calc-label">Оформление билета</span>
+              <div class="gift-themes" id="giftThemes">
+                <button type="button" class="theme-chip is-active" data-gtheme="crest">Ночной хребет</button>
+                <button type="button" class="theme-chip" data-gtheme="kosva">Сердце Пармы</button>
+                <button type="button" class="theme-chip" data-gtheme="forest">Зимняя сказка</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gift-stage">
+            <!-- LIVE BOARDING-PASS STYLE CERTIFICATE -->
+            <div class="cert-card" id="certCard" data-theme="crest">
+              <img src="hero-crest.jpg" alt="" class="cert-card__bg" id="certBgImg" />
+              <div class="cert-card__scrim"></div>
+              <div class="cert-card__inner">
+                <div class="cert-card__head">
+                  <div>
+                    <span class="cert-brand">ЭСКАРП · ГУБАХА</span>
+                    <small>Подарочный сертификат · Зимний сезон</small>
+                  </div>
+                  <span class="cert-num" id="certNum">№ GUB-2026-471</span>
+                </div>
+
+                <div class="cert-card__main">
+                  <span class="cert-eyebrow">Снегоходная экспедиция по Уралу</span>
+                  <h3 class="cert-recipient" id="certRecipientView">Для Максима</h3>
+                  <p class="cert-wish" id="certWishView">С Новым годом! За яркими эмоциями в тайге</p>
+                </div>
+
+                <div class="cert-card__divider" aria-hidden="true"></div>
+
+                <div class="cert-card__foot">
+                  <div>
+                    <span class="cert-foot-label">Маршрут</span>
+                    <strong id="certTourView">Двухчасовой тур · до 18 км</strong>
+                    <small id="certGuestView">1 снегоход · 1 человек</small>
+                  </div>
+                  <div class="cert-card__price-box">
+                    <span class="cert-foot-label">Номинал</span>
+                    <strong id="certPriceView">6 000 ₽</strong>
+                    <small>Старт: ул. Тюленина, 32</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gift-actions">
+              <button type="button" class="btn btn--accent btn--lg" id="orderGiftBtn">
+                Оформить сертификат (скопировать заявку)
+              </button>
+              <button type="button" class="btn btn--outline btn--lg" id="downloadCertBtn">
+                Скачать превью (PNG)
+              </button>
+            </div>
+            <p class="gift-hint">Сертификат действует весь зимний сезон — получатель сам выберет удобную дату и время старта по телефону <strong data-bind="phoneDisplay">8 952 646-24-24</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- REAL PHOTO GALLERY WITH LIGHTBOX -->
-    <section class="section" id="gallery">
+    <section class="section section--tinted" id="gallery">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Без стоков и фотошопа</span>
@@ -415,7 +558,7 @@
             <img src="hero-crest.jpg" alt="Вершина горы Крестовой 471 м" loading="lazy" />
             <span>Гора Крестовая · 471,3 м</span>
           </button>
-          <button type="button" class="gal-item" data-gal="2">
+          <button type="button" class="gal-item gal-item--forest" data-gal="2">
             <img src="pov-trail.jpg" alt="Лесная снегоходная тропа в Губахе" loading="lazy" />
             <span>Сказочный хвойный лес</span>
           </button>
@@ -435,14 +578,18 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE WEATHER GEAR CHECKLIST -->
-    <section class="section section--tinted" id="gear">
+    <!-- INTERACTIVE WEATHER GEAR CHECKLIST (AUTO-SYNCED WITH LIVE GUBAKHA WEATHER) -->
+    <section class="section" id="gear">
       <div class="container">
         <div class="gear-shell">
           <div class="gear-copy">
-            <span class="section-kicker">Памятка для гостей</span>
+            <span class="section-kicker">Памятка для гостей · с учётом погоды</span>
             <h2>Как одеться на снегоход по погоде в Губахе</h2>
-            <p>Выберите прогноз на день катания — подскажем, что взять с собой, чтобы на хребте было тепло и комфортно.</p>
+            <p>Мы автоматически подстраиваем рекомендации под текущую погоду в Губахе, либо выберите прогноз на нужный день вручную.</p>
+
+            <div class="gear-auto-pill" id="gearAutoPill" hidden>
+              Подобрано автоматически под текущую погоду в Губахе
+            </div>
 
             <div class="weather-tabs" id="weatherTabs" role="tablist" aria-label="Погода на маршруте">
               <button type="button" role="tab" aria-selected="true" class="weather-tab is-active" data-weather="mild">−5° … −12°C (Мягко)</button>
@@ -451,15 +598,13 @@
             </div>
           </div>
 
-          <div class="gear-board" id="gearBoard">
-            <!-- Rendered by app.js -->
-          </div>
+          <div class="gear-board" id="gearBoard"></div>
         </div>
       </div>
     </section>
 
     <!-- LOCATION & CONTACTS -->
-    <section class="section" id="location">
+    <section class="section section--tinted" id="location">
       <div class="container">
         <div class="location-card">
           <div class="location-card__copy">
@@ -505,8 +650,9 @@
       </div>
       <div class="footer__links">
         <a href="#tours">Маршруты</a>
+        <a href="#explorer">Высоты</a>
+        <a href="#gift">Сертификаты</a>
         <a href="#booking">Бронь</a>
-        <a href="#gallery">Фото</a>
         <button type="button" class="admin-trigger" id="openAdminBtn">Управление ценами</button>
       </div>
     </div>
@@ -596,6 +742,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
