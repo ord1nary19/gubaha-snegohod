@@ -2428,8 +2428,15 @@ h1, h2, h3, h4 {
 }
 
 .video-feature__actions .btn--outline {
+  background: rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.video-feature__actions .btn--outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #FFFFFF;
 }
 
 .video-feature__player {
