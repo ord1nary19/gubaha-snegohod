@@ -455,8 +455,11 @@ h1, h2, h3, h4 {
 
 .hero-stat strong {
   display: block;
-  font-family: var(--font-head);
-  font-size: 20px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   margin-bottom: 3px;
 }
@@ -694,9 +697,11 @@ h1, h2, h3, h4 {
 }
 
 .tour-price {
-  font-family: var(--font-head);
-  font-size: 23px;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--ember);
   white-space: nowrap;
 }
@@ -1134,8 +1139,11 @@ h1, h2, h3, h4 {
 }
 
 .tour-pill span {
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ember);
 }
 
@@ -1314,9 +1322,11 @@ h1, h2, h3, h4 {
 }
 
 .summary-total {
-  font-family: var(--font-head);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(34px, 4vw, 44px);
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: #FFFFFF;
   line-height: 1.1;
   margin-bottom: 8px;
@@ -1675,7 +1685,11 @@ h1, h2, h3, h4 {
 }
 
 .cert-card__price-box strong {
-  font-size: 26px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--gold);
 }
 
