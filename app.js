@@ -229,7 +229,7 @@
     tour3: { name: '3 часа (до 28 км)', short: '3 часа · до 28 км', priceKey: 'tour3', passKey: 'pass3' }
   };
 
-  let calcState = { tour: 'tour2', sleds: 1, passengers: 0 };
+  let calcState = { tour: 'tour2', sleds: 1, passengers: 0, destination: '' };
   let lastBookingText = '';
 
   const sledCountEl = document.getElementById('sledCount');
@@ -262,8 +262,55 @@
 
     const sledWord = calcState.sleds === 1 ? 'снегоход' : calcState.sleds < 5 ? 'снегохода' : 'снегоходов';
     const passPart = calcState.passengers > 0 ? ` + ${calcState.passengers} пасс.` : '';
-    calcBreakdownEl.textContent = `${calcState.sleds} ${sledWord}${passPart} · ${meta.name}`;
+    const destPart = calcState.destination ? ` · ${calcState.destination}` : '';
+    calcBreakdownEl.textContent = `${calcState.sleds} ${sledWord}${passPart} · ${meta.name}${destPart}`;
+
+    document.querySelectorAll('#bookingDestPills .dest-chip').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-bdest') === calcState.destination);
+    });
   }
+
+  function selectDestination(destName) {
+    calcState.destination = destName || '';
+    updateCalculator();
+  }
+
+  document.querySelectorAll('#bookingDestPills .dest-chip').forEach((btn) => {
+    btn.addEventListener('click', () => selectDestination(btn.getAttribute('data-bdest')));
+  });
+
+  document.querySelectorAll('.js-pick-dest').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const destName = btn.getAttribute('data-dest-name') || '';
+      selectDestination(destName);
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Выбрана локация «${destName}» — укажите дату и отправьте заявку в MAX или ВК`);
+    });
+  });
+
+  // Destination card mini-thumbnail switcher + click main photo to open in lightbox
+  document.querySelectorAll('.dest-card').forEach((card) => {
+    const mainImg = card.querySelector('.dest-main-img');
+    card.querySelectorAll('.dest-thumb[data-src]').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const src = thumb.getAttribute('data-src');
+        if (mainImg && src) mainImg.src = src;
+        card.querySelectorAll('.dest-thumb').forEach((t) => t.classList.remove('is-active'));
+        thumb.classList.add('is-active');
+      });
+    });
+    if (mainImg) {
+      mainImg.style.cursor = 'pointer';
+      mainImg.addEventListener('click', () => {
+        const curSrc = mainImg.getAttribute('src');
+        const idx = ALL_GALLERY_ITEMS.findIndex((it) => it.src === curSrc);
+        if (idx >= 0) {
+          activeGalleryList = ALL_GALLERY_ITEMS;
+          openLightbox(idx);
+        }
+      });
+    }
+  });
 
   function selectCalcTour(tourId) {
     calcState.tour = tourId;
@@ -335,12 +382,13 @@
     lastBookingText = [
       'Заявка на снегоходный тур в Губахе (ул. Тюленина, 32):',
       `• Тур: ${meta.name}`,
+      calcState.destination ? `• Интересующая локация: ${calcState.destination}` : null,
       `• Снегоходов: ${calcState.sleds}, вторых пассажиров: ${calcState.passengers}`,
       `• Итого: ${rub(total)}`,
       `• Дата и время: ${dateVal}, ${timeVal}`,
       `• Имя: ${name}`,
       `• Телефон: ${phone}`
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     await copyText(lastBookingText);
     readyPreview.textContent = lastBookingText;
@@ -522,36 +570,97 @@
     img.src = 'hero-crest.jpg';
   });
 
-  /* ---------------- 11-PHOTO GALLERY LIGHTBOX ---------------- */
-  const GALLERY_ITEMS = [
-    { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы' },
-    { src: 'hero-crest.jpg', cap: 'Гора Крестовая · 471,3 м' },
-    { src: 'ridge-trail.jpg', cap: 'Снегоходная трасса вдоль скального хребта' },
-    { src: 'pov-trail.jpg', cap: 'Вид с руля в сказочном лесу' },
-    { src: 'kosva-panorama.jpg', cap: 'Вид с Ладейной горы на долину Косьвы' },
-    { src: 'cave-ice.jpg', cap: 'Ледяные сталагмиты в Пещере Ладейной' },
-    { src: 'karst-crater.jpg', cap: 'Карстовая воронка · 122 м × 38 м' },
-    { src: 'kosva-valley.jpg', cap: 'Снегопад над долиной Косьвы' },
-    { src: 'kosva-river.jpg', cap: 'Места съёмок «Сердца Пармы»' },
-    { src: 'ravine-view.jpg', cap: 'Заснеженный Ладейный лог' },
-    { src: 'frost-forest.jpg', cap: 'Снежные арки уральского леса' }
+  /* ---------------- 29-PHOTO FILTERED GALLERY + LIGHTBOX ---------------- */
+  const ALL_GALLERY_ITEMS = [
+    // Sunny snowmobiles & trail (6)
+    { src: 'snow-4-column.jpg', cap: 'Колонна снегоходов по заснеженному хребту', cat: 'snow', best: true, wide: true },
+    { src: 'snow-1-view.jpg', cap: 'Панорама бескрайней уральской тайги со смотровой', cat: 'snow', best: true },
+    { src: 'snow-6-riders.jpg', cap: 'Живые эмоции на снегоходах IRBIS SF-200', cat: 'snow', best: true },
+    { src: 'snow-2-trail.jpg', cap: 'Солнечная трасса среди заснеженных берёз', cat: 'snow' },
+    { src: 'snow-3-forest.jpg', cap: 'Сказочный зимний лес под голубым небом', cat: 'snow' },
+    { src: 'snow-5-group.jpg', cap: 'Групповой выезд по целине', cat: 'snow' },
+    // Каменный город (3)
+    { src: 'kg-3-turtle.jpg', cap: 'Каменный город · знаменитая скала «Черепаха»', cat: 'kg', best: true },
+    { src: 'kg-2-street.jpg', cap: 'Каменный город · снежные улицы между скал', cat: 'kg', best: true },
+    { src: 'kg-1-canyon.jpg', cap: 'Каменный город · проход в каменный лабиринт', cat: 'kg' },
+    // Усьва Столбы (3)
+    { src: 'usva-1-pillars.jpg', cap: 'Усьвинские столбы · вид на каньон реки Усьвы', cat: 'usva', best: true },
+    { src: 'usva-2-view.jpg', cap: 'Усьва Столбы · бесконечная долина зимней тайги', cat: 'usva' },
+    { src: 'usva-3-cliffs.jpg', cap: 'Усьвинские столбы · панорама с высоты 120 метров', cat: 'usva' },
+    // Немецкая шахта (4)
+    { src: 'shahta-1-ice.jpg', cap: 'Немецкая шахта · хрустальные ледяные сталагмиты', cat: 'shahta', best: true },
+    { src: 'shahta-3-family.jpg', cap: 'Немецкая шахта · семейный выезд в ледяную штольню', cat: 'shahta', best: true },
+    { src: 'shahta-4-exit.jpg', cap: 'Немецкая шахта · своды в пушистом инее', cat: 'shahta' },
+    { src: 'shahta-2-entry.jpg', cap: 'Немецкая шахта · снегоходная тропа ко входу', cat: 'shahta' },
+    // Рудянский хребет (3)
+    { src: 'rud-2-ridge.jpg', cap: 'Рудянский хребет · золотой свет на снежных скалах', cat: 'rud', best: true },
+    { src: 'rud-3-sunset.jpg', cap: 'Рудянский хребет · незабываемый уральский закат', cat: 'rud', best: true },
+    { src: 'rud-1-riders.jpg', cap: 'Рудянский хребет · на вершине над тайгой', cat: 'rud' },
+    // Кировский посёлок · Висячий мост (2)
+    { src: 'most-1-bridge.jpg', cap: 'Кировский посёлок · Висячий мост через зимнюю реку', cat: 'most', best: true },
+    { src: 'most-2-cliffs.jpg', cap: 'Кировский посёлок · заснеженные скалы у моста', cat: 'most' },
+    // Гора Крестовая, Ладейная и Косьва (8)
+    { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы', cat: 'crest', best: true, wide: true },
+    { src: 'hero-crest.jpg', cap: 'Гора Крестовая · 471,3 м', cat: 'crest' },
+    { src: 'ridge-trail.jpg', cap: 'Снегоходная трасса вдоль скального хребта', cat: 'crest' },
+    { src: 'pov-trail.jpg', cap: 'Вид с руля в сказочном лесу', cat: 'crest', forest: true },
+    { src: 'kosva-panorama.jpg', cap: 'Вид с Ладейной горы на долину Косьвы', cat: 'crest' },
+    { src: 'cave-ice.jpg', cap: 'Ледяные сталагмиты в Пещере Ладейной', cat: 'crest' },
+    { src: 'karst-crater.jpg', cap: 'Карстовая воронка · 122 м × 38 м', cat: 'crest' },
+    { src: 'frost-forest.jpg', cap: 'Снежные арки уральского леса', cat: 'crest' }
   ];
 
+  let activeGalleryCat = 'best';
+  let activeGalleryList = ALL_GALLERY_ITEMS.filter((it) => it.best);
   let lbIdx = 0;
+  const galleryGrid = document.getElementById('galleryGrid');
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
 
   function openLightbox(idx) {
-    lbIdx = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
-    lbImg.src = GALLERY_ITEMS[lbIdx].src;
-    lbImg.alt = GALLERY_ITEMS[lbIdx].cap;
-    lbCap.textContent = GALLERY_ITEMS[lbIdx].cap;
+    if (!activeGalleryList.length) return;
+    lbIdx = (idx + activeGalleryList.length) % activeGalleryList.length;
+    lbImg.src = activeGalleryList[lbIdx].src;
+    lbImg.alt = activeGalleryList[lbIdx].cap;
+    lbCap.textContent = `${activeGalleryList[lbIdx].cap} (${lbIdx + 1} / ${activeGalleryList.length})`;
     lightbox.hidden = false;
   }
 
-  document.querySelectorAll('#galleryGrid .gal-item').forEach((btn) => {
-    btn.addEventListener('click', () => openLightbox(Number(btn.getAttribute('data-gal'))));
+  function renderGallery() {
+    if (!galleryGrid) return;
+    if (activeGalleryCat === 'all') activeGalleryList = ALL_GALLERY_ITEMS;
+    else if (activeGalleryCat === 'best') activeGalleryList = ALL_GALLERY_ITEMS.filter((it) => it.best);
+    else activeGalleryList = ALL_GALLERY_ITEMS.filter((it) => it.cat === activeGalleryCat);
+
+    galleryGrid.innerHTML = activeGalleryList
+      .map((item, idx) => {
+        const cls = [
+          'gal-item',
+          item.wide && (activeGalleryCat === 'best' || activeGalleryCat === 'all') ? 'gal-item--wide' : '',
+          item.forest ? 'gal-item--forest' : ''
+        ].filter(Boolean).join(' ');
+        return `
+          <button type="button" class="${cls}" data-gal="${idx}">
+            <img src="${item.src}" alt="${item.cap}" loading="lazy" />
+            <span>${item.cap}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    galleryGrid.querySelectorAll('.gal-item').forEach((btn) => {
+      btn.addEventListener('click', () => openLightbox(Number(btn.getAttribute('data-gal'))));
+    });
+  }
+
+  document.querySelectorAll('#galFilters .gal-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#galFilters .gal-pill').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeGalleryCat = btn.getAttribute('data-gcat') || 'best';
+      renderGallery();
+    });
   });
 
   document.getElementById('lbClose').addEventListener('click', () => (lightbox.hidden = true));
@@ -565,6 +674,8 @@
     if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
     if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
   });
+
+  renderGallery();
 
   /* ---------------- ADMIN MODAL (PIN 5959) ---------------- */
   const adminModal = document.getElementById('adminModal');
