@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'gubaha_snegohod_cfg_v3';
+  const STORAGE_KEY = 'gubaha_snegohod_cfg_v4';
   const ADMIN_PIN = '5959';
 
   const DEFAULT_CONFIG = {
@@ -10,7 +10,7 @@
     startAddrShort: 'ул. Тюленина, 32',
     phoneDisplay: '8 952 646-24-24',
     phoneHref: 'tel:+79526462424',
-    tgUrl: 'https://t.me/+79526462424',
+    maxUrl: '',
     vkUrl: 'https://vk.com/club212830117',
     tour1: 3000,
     pass1: 500,
@@ -62,6 +62,28 @@
     }
   }
 
+  async function openMax(prefill = '') {
+    if (prefill) {
+      await copyText(prefill);
+      if (config.maxUrl) {
+        showToast('Заявка скопирована — открываем чат MAX…');
+        window.open(config.maxUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(`Заявка скопирована! Найдите в MAX по номеру ${config.phoneDisplay}`);
+        window.open('https://web.max.ru/', '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+
+    if (config.maxUrl) {
+      window.open(config.maxUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      await copyText(config.phoneDisplay);
+      showToast(`Номер для MAX скопирован (${config.phoneDisplay}) — открываем MAX`);
+      window.open('https://web.max.ru/', '_blank', 'noopener,noreferrer');
+    }
+  }
+
   function applyConfig() {
     document.querySelectorAll('[data-bind]').forEach((el) => {
       const k = el.getAttribute('data-bind');
@@ -80,9 +102,12 @@
     const cleanDigits = config.phoneDisplay.replace(/\D/g, '');
     const telHref = cleanDigits ? `tel:+${cleanDigits.startsWith('8') ? '7' + cleanDigits.slice(1) : cleanDigits}` : config.phoneHref;
     document.querySelectorAll('.js-phone-link').forEach((a) => a.setAttribute('href', telHref));
-    document.querySelectorAll('.js-tg-link').forEach((a) => a.setAttribute('href', config.tgUrl));
     document.querySelectorAll('.js-vk-link').forEach((a) => a.setAttribute('href', config.vkUrl));
   }
+
+  document.querySelectorAll('.js-max-link').forEach((btn) => {
+    btn.addEventListener('click', () => openMax());
+  });
 
   /* ---------------- GENTLE HERO SNOWFALL CANVAS ---------------- */
   const snowCanvas = document.getElementById('snowCanvas');
@@ -101,14 +126,14 @@
       w = snowCanvas.width = snowCanvas.offsetWidth || window.innerWidth;
       h = snowCanvas.height = snowCanvas.offsetHeight || 640;
       if (flakes.length === 0) {
-        for (let i = 0; i < 48; i++) {
+        for (let i = 0; i < 46; i++) {
           flakes.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 1.2 + Math.random() * 2.4,
-            vy: 0.45 + Math.random() * 0.9,
-            vx: (Math.random() - 0.5) * 0.45,
-            o: 0.25 + Math.random() * 0.5
+            r: 1.2 + Math.random() * 2.3,
+            vy: 0.45 + Math.random() * 0.85,
+            vx: (Math.random() - 0.5) * 0.4,
+            o: 0.25 + Math.random() * 0.48
           });
         }
       }
@@ -119,7 +144,7 @@
       if (!snowEnabled) return;
       for (const f of flakes) {
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.012) * 0.28;
+        f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
         if (f.y > h + 6) {
           f.y = -6;
           f.x = Math.random() * w;
@@ -136,19 +161,14 @@
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
-
-    if (snowEnabled) {
-      draw();
-    } else {
-      snowToggle.setAttribute('aria-pressed', 'false');
-    }
+    if (snowEnabled) draw();
+    else snowToggle.setAttribute('aria-pressed', 'false');
 
     snowToggle.addEventListener('click', () => {
       snowEnabled = !snowEnabled;
       snowToggle.setAttribute('aria-pressed', String(snowEnabled));
-      if (snowEnabled) {
-        draw();
-      } else {
+      if (snowEnabled) draw();
+      else {
         window.cancelAnimationFrame(snowRaf);
         ctx.clearRect(0, 0, w, h);
       }
@@ -157,31 +177,20 @@
 
   /* ---------------- COMPACT LIVE GUBAKHA TEMPERATURE BADGE ---------------- */
   const WMO_RU = {
-    0: 'Ясно',
-    1: 'Малооблачно',
-    2: 'Переменная облачность',
-    3: 'Пасмурно',
-    45: 'Туман',
-    48: 'Изморозь',
-    71: 'Лёгкий снег',
-    73: 'Снегопад',
-    75: 'Сильный снег',
-    77: 'Снежная крупа',
-    85: 'Снежный заряд',
-    86: 'Снегопад'
+    0: 'Ясно', 1: 'Малооблачно', 2: 'Облачно', 3: 'Пасмурно',
+    45: 'Туман', 48: 'Изморозь', 71: 'Лёгкий снег', 73: 'Снегопад',
+    75: 'Сильный снег', 77: 'Снежная крупа', 85: 'Снег', 86: 'Снегопад'
   };
 
   async function fetchGubakhaWeather() {
     const badgeText = document.getElementById('liveWeatherText');
     try {
-      const url =
-        'https://api.open-meteo.com/v1/forecast?latitude=58.8317&longitude=57.5608&current=temperature_2m,weather_code,snowfall&timezone=Asia%2FYekaterinburg';
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=58.8317&longitude=57.5608&current=temperature_2m,weather_code,snowfall&timezone=Asia%2FYekaterinburg';
       const resp = await fetch(url);
       if (!resp.ok) throw new Error('weather_http');
       const data = await resp.json();
       const cur = data.current;
       if (!cur || typeof cur.temperature_2m !== 'number') throw new Error('weather_empty');
-
       const temp = Math.round(cur.temperature_2m);
       const desc = WMO_RU[cur.weather_code] || (cur.snowfall > 0 ? 'Снег' : 'Зима');
       const signT = temp > 0 ? `+${temp}` : `${temp}`;
@@ -205,8 +214,8 @@
         burgerBtn.setAttribute('aria-expanded', 'false');
       }
     });
-    mobileMenu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
+    mobileMenu.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('click', () => {
         mobileMenu.setAttribute('hidden', '');
         burgerBtn.setAttribute('aria-expanded', 'false');
       });
@@ -215,9 +224,9 @@
 
   /* ---------------- SIMPLE CALCULATOR & BOOKING ---------------- */
   const TOUR_META = {
-    tour1: { name: 'Часовой тур (до 10 км)', short: 'Часовой тур · до 10 км', priceKey: 'tour1', passKey: 'pass1' },
-    tour2: { name: 'Двухчасовой тур (до 18 км)', short: 'Двухчасовой тур · до 18 км', priceKey: 'tour2', passKey: 'pass2' },
-    tour3: { name: 'Трёхчасовой тур (до 28 км)', short: 'Трёхчасовой тур · до 28 км', priceKey: 'tour3', passKey: 'pass3' }
+    tour1: { name: '1 час (до 10 км)', short: '1 час · до 10 км', priceKey: 'tour1', passKey: 'pass1' },
+    tour2: { name: '2 часа (до 18 км)', short: '2 часа · до 18 км', priceKey: 'tour2', passKey: 'pass2' },
+    tour3: { name: '3 часа (до 28 км)', short: '3 часа · до 28 км', priceKey: 'tour3', passKey: 'pass3' }
   };
 
   let calcState = { tour: 'tour2', sleds: 1, passengers: 0 };
@@ -248,12 +257,12 @@
 
     sledCountEl.textContent = String(calcState.sleds);
     passCountEl.textContent = String(calcState.passengers);
-    passRateHintEl.textContent = `Доплата +${rub(passPrice)} за пассажира (до ${calcState.sleds} чел.)`;
+    passRateHintEl.textContent = `Доплата +${rub(passPrice)} за 2-е место`;
     calcTotalEl.textContent = rub(total);
 
     const sledWord = calcState.sleds === 1 ? 'снегоход' : calcState.sleds < 5 ? 'снегохода' : 'снегоходов';
-    const passPart = calcState.passengers > 0 ? ` + ${calcState.passengers} пасс. × ${rub(passPrice)}` : '';
-    calcBreakdownEl.textContent = `${calcState.sleds} ${sledWord} × ${rub(basePrice)}${passPart} · ${meta.name}`;
+    const passPart = calcState.passengers > 0 ? ` + ${calcState.passengers} пасс.` : '';
+    calcBreakdownEl.textContent = `${calcState.sleds} ${sledWord}${passPart} · ${meta.name}`;
   }
 
   function selectCalcTour(tourId) {
@@ -273,22 +282,13 @@
   });
 
   document.getElementById('sledMinus').addEventListener('click', () => {
-    if (calcState.sleds > 1) {
-      calcState.sleds -= 1;
-      updateCalculator();
-    }
+    if (calcState.sleds > 1) { calcState.sleds -= 1; updateCalculator(); }
   });
   document.getElementById('sledPlus').addEventListener('click', () => {
-    if (calcState.sleds < 8) {
-      calcState.sleds += 1;
-      updateCalculator();
-    }
+    if (calcState.sleds < 8) { calcState.sleds += 1; updateCalculator(); }
   });
   document.getElementById('passMinus').addEventListener('click', () => {
-    if (calcState.passengers > 0) {
-      calcState.passengers -= 1;
-      updateCalculator();
-    }
+    if (calcState.passengers > 0) { calcState.passengers -= 1; updateCalculator(); }
   });
   document.getElementById('passPlus').addEventListener('click', () => {
     if (calcState.passengers < calcState.sleds) {
@@ -302,10 +302,7 @@
   const guestPhoneEl = document.getElementById('guestPhone');
   guestPhoneEl.addEventListener('input', (e) => {
     let d = e.target.value.replace(/\D/g, '');
-    if (!d) {
-      e.target.value = '';
-      return;
-    }
+    if (!d) { e.target.value = ''; return; }
     if (d[0] === '8') d = '7' + d.slice(1);
     if (d[0] !== '7') d = '7' + d;
     d = d.slice(0, 11);
@@ -325,16 +322,8 @@
     e.preventDefault();
     const name = document.getElementById('guestName').value.trim();
     const phone = guestPhoneEl.value.trim();
-    if (!name) {
-      showToast('Укажите ваше имя');
-      document.getElementById('guestName').focus();
-      return;
-    }
-    if (phone.replace(/\D/g, '').length < 11) {
-      showToast('Введите корректный номер телефона');
-      guestPhoneEl.focus();
-      return;
-    }
+    if (!name) { showToast('Укажите ваше имя'); document.getElementById('guestName').focus(); return; }
+    if (phone.replace(/\D/g, '').length < 11) { showToast('Введите корректный номер телефона'); guestPhoneEl.focus(); return; }
 
     const meta = TOUR_META[calcState.tour];
     const total = calcState.sleds * Number(config[meta.priceKey]) + calcState.passengers * Number(config[meta.passKey]);
@@ -357,7 +346,11 @@
     readyPreview.textContent = lastBookingText;
     bookingForm.hidden = true;
     bookingReady.hidden = false;
-    showToast('Текст заявки скопирован — отправьте в Telegram, ВК или позвоните!');
+    showToast('Заявка скопирована — откройте MAX, ВК или позвоните!');
+  });
+
+  document.querySelectorAll('.js-max-booking').forEach((btn) => {
+    btn.addEventListener('click', () => openMax(lastBookingText));
   });
 
   document.getElementById('editBookingBtn').addEventListener('click', () => {
@@ -365,17 +358,10 @@
     bookingForm.hidden = false;
   });
 
-  /* ---------------- GIFT CERTIFICATE BUILDER + PNG EXPORT ---------------- */
-  const GIFT_THEMES = {
-    crest: { img: 'hero-crest.jpg', tint1: 'rgba(13,25,36,0.84)', tint2: 'rgba(13,25,36,0.92)' },
-    kosva: { img: 'kosva-bend.jpg', tint1: 'rgba(16,37,56,0.82)', tint2: 'rgba(14,29,44,0.92)' },
-    forest: { img: 'pov-trail.jpg', tint1: 'rgba(18,40,34,0.82)', tint2: 'rgba(14,32,28,0.92)' }
-  };
-
+  /* ---------------- SIMPLIFIED GIFT CERTIFICATE + PNG EXPORT ---------------- */
   let giftState = {
     tour: 'tour2',
     withPass: false,
-    theme: 'crest',
     recipient: 'Для Максима',
     wish: 'С Новым годом! За яркими эмоциями в тайге'
   };
@@ -383,8 +369,6 @@
   const giftRecipientInput = document.getElementById('giftRecipient');
   const giftWishInput = document.getElementById('giftWish');
   const giftWithPassInput = document.getElementById('giftWithPass');
-  const certCard = document.getElementById('certCard');
-  const certBgImg = document.getElementById('certBgImg');
 
   function getGiftPrice() {
     const meta = TOUR_META[giftState.tour];
@@ -398,14 +382,7 @@
     document.querySelectorAll('#giftTourRow .gift-pill').forEach((b) => {
       b.classList.toggle('is-active', b.getAttribute('data-gtour') === giftState.tour);
     });
-    document.querySelectorAll('#giftThemes .theme-chip').forEach((b) => {
-      b.classList.toggle('is-active', b.getAttribute('data-gtheme') === giftState.theme);
-    });
-
     document.getElementById('giftPassPriceLabel').textContent = `+${rub(pass)}`;
-    certCard.setAttribute('data-theme', giftState.theme);
-    certBgImg.src = GIFT_THEMES[giftState.theme].img;
-
     document.getElementById('certRecipientView').textContent = giftState.recipient.trim() || 'Для особенного гостя';
     document.getElementById('certWishView').textContent = giftState.wish.trim() || 'Ярких эмоций на вершинах Губахи';
     document.getElementById('certTourView').textContent = meta.short;
@@ -415,34 +392,16 @@
     document.getElementById('certPriceView').textContent = rub(total);
   }
 
-  giftRecipientInput.addEventListener('input', (e) => {
-    giftState.recipient = e.target.value;
-    renderGift();
-  });
-
+  giftRecipientInput.addEventListener('input', (e) => { giftState.recipient = e.target.value; renderGift(); });
   giftWishInput.addEventListener('input', (e) => {
     giftState.wish = e.target.value;
     document.querySelectorAll('#giftPresets .preset-chip').forEach((c) => c.classList.remove('is-active'));
     renderGift();
   });
-
-  giftWithPassInput.addEventListener('change', (e) => {
-    giftState.withPass = e.target.checked;
-    renderGift();
-  });
+  giftWithPassInput.addEventListener('change', (e) => { giftState.withPass = e.target.checked; renderGift(); });
 
   document.querySelectorAll('#giftTourRow .gift-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      giftState.tour = btn.getAttribute('data-gtour');
-      renderGift();
-    });
-  });
-
-  document.querySelectorAll('#giftThemes .theme-chip').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      giftState.theme = btn.getAttribute('data-gtheme');
-      renderGift();
-    });
+    btn.addEventListener('click', () => { giftState.tour = btn.getAttribute('data-gtour'); renderGift(); });
   });
 
   document.querySelectorAll('#giftPresets .preset-chip').forEach((btn) => {
@@ -455,7 +414,7 @@
     });
   });
 
-  document.getElementById('orderGiftBtn').addEventListener('click', async () => {
+  document.getElementById('orderGiftBtn').addEventListener('click', () => {
     const { total, meta } = getGiftPrice();
     const text = [
       'Заказ подарочного сертификата — ЭСКАРП Губаха:',
@@ -465,13 +424,11 @@
       `• Номинал: ${rub(total)}`,
       `• Поздравление: «${giftState.wish.trim()}»`
     ].join('\n');
-    await copyText(text);
-    showToast('Заявка на сертификат скопирована! Отправьте её в Telegram, ВК или позвоните.');
+    openMax(text);
   });
 
   document.getElementById('downloadCertBtn').addEventListener('click', () => {
     const { total, meta } = getGiftPrice();
-    const theme = GIFT_THEMES[giftState.theme];
     const canvas = document.createElement('canvas');
     canvas.width = 1200;
     canvas.height = 680;
@@ -486,8 +443,8 @@
       ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) * 0.3, dw, dh);
 
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, theme.tint1);
-      grad.addColorStop(1, theme.tint2);
+      grad.addColorStop(0, 'rgba(13,25,36,0.84)');
+      grad.addColorStop(1, 'rgba(13,25,36,0.92)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -498,7 +455,6 @@
       ctx.fillStyle = '#DFB168';
       ctx.font = '800 24px Onest, Manrope, sans-serif';
       ctx.fillText('ЭСКАРП · ГУБАХА', 72, 98);
-
       ctx.fillStyle = 'rgba(255,255,255,0.72)';
       ctx.font = '600 19px Manrope, sans-serif';
       ctx.fillText('ПОДАРОЧНЫЙ СЕРТИФИКАТ · ЗИМНИЙ СЕЗОН', 72, 130);
@@ -512,11 +468,9 @@
       ctx.fillStyle = '#FF946B';
       ctx.font = '700 20px Manrope, sans-serif';
       ctx.fillText('2-МЕСТНЫЙ СНЕГОХОД · УРАЛ', 72, 232);
-
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 66px Onest, Manrope, sans-serif';
       ctx.fillText(giftState.recipient.trim() || 'Для особенного гостя', 72, 310);
-
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
       ctx.font = '500 28px Manrope, sans-serif';
       ctx.fillText(giftState.wish.trim() || 'Ярких эмоций на вершинах Губахи', 72, 368);
@@ -565,22 +519,22 @@
         showToast('Сохраните скриншот сертификата или нажмите «Оформить»');
       }
     };
-    img.src = theme.img;
+    img.src = 'hero-crest.jpg';
   });
 
   /* ---------------- 11-PHOTO GALLERY LIGHTBOX ---------------- */
   const GALLERY_ITEMS = [
-    { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы с высоты скал' },
-    { src: 'hero-crest.jpg', cap: 'Вершина горы Крестовой (471,3 м) — хребет Рудянский спой' },
+    { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы' },
+    { src: 'hero-crest.jpg', cap: 'Гора Крестовая · 471,3 м' },
     { src: 'ridge-trail.jpg', cap: 'Снегоходная трасса вдоль скального хребта' },
-    { src: 'pov-trail.jpg', cap: 'Вид с руля снегохода в сказочном заснеженном лесу' },
-    { src: 'kosva-panorama.jpg', cap: 'Панорама долины реки Косьвы с Ладейной горы' },
+    { src: 'pov-trail.jpg', cap: 'Вид с руля в сказочном лесу' },
+    { src: 'kosva-panorama.jpg', cap: 'Вид с Ладейной горы на долину Косьвы' },
     { src: 'cave-ice.jpg', cap: 'Ледяные сталагмиты в Пещере Ладейной' },
-    { src: 'karst-crater.jpg', cap: 'Карстовая воронка в Ладейном логу (122 м × 38 м)' },
-    { src: 'kosva-valley.jpg', cap: 'Зимняя долина Косьвы и снегопад' },
-    { src: 'kosva-river.jpg', cap: 'Зимняя Косьва со скал — места съёмок фильма «Сердце Пармы»' },
+    { src: 'karst-crater.jpg', cap: 'Карстовая воронка · 122 м × 38 м' },
+    { src: 'kosva-valley.jpg', cap: 'Снегопад над долиной Косьвы' },
+    { src: 'kosva-river.jpg', cap: 'Места съёмок «Сердца Пармы»' },
     { src: 'ravine-view.jpg', cap: 'Заснеженный Ладейный лог' },
-    { src: 'frost-forest.jpg', cap: 'Снежные арки уральской тайги' }
+    { src: 'frost-forest.jpg', cap: 'Снежные арки уральского леса' }
   ];
 
   let lbIdx = 0;
@@ -638,7 +592,7 @@
     document.getElementById('cfgTour3').value = config.tour3;
     document.getElementById('cfgPass3').value = config.pass3;
     document.getElementById('cfgPhone').value = config.phoneDisplay;
-    document.getElementById('cfgTgUrl').value = config.tgUrl;
+    document.getElementById('cfgMaxUrl').value = config.maxUrl;
     document.getElementById('cfgVkUrl').value = config.vkUrl;
   }
 
@@ -659,10 +613,7 @@
 
   document.getElementById('adminUnlockBtn').addEventListener('click', tryUnlock);
   adminPinInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      tryUnlock();
-    }
+    if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
   });
 
   adminEditForm.addEventListener('submit', (e) => {
@@ -676,7 +627,7 @@
       tour3: Number(document.getElementById('cfgTour3').value) || DEFAULT_CONFIG.tour3,
       pass3: Number(document.getElementById('cfgPass3').value) || DEFAULT_CONFIG.pass3,
       phoneDisplay: document.getElementById('cfgPhone').value.trim() || DEFAULT_CONFIG.phoneDisplay,
-      tgUrl: document.getElementById('cfgTgUrl').value.trim() || DEFAULT_CONFIG.tgUrl,
+      maxUrl: document.getElementById('cfgMaxUrl').value.trim(),
       vkUrl: document.getElementById('cfgVkUrl').value.trim() || DEFAULT_CONFIG.vkUrl
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
