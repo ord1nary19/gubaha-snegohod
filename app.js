@@ -1,13 +1,13 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'gubaha_snegohod_cfg_v9';
+  const STORAGE_KEY = 'gubaha_snegohod_cfg_v12';
   const ADMIN_PIN = '5959';
 
   const DEFAULT_CONFIG = {
-    brandName: 'ЭСКАРП · Губаха',
-    startAddr: 'Старт: ул. Тюленина, 32',
-    startAddrShort: 'ул. Тюленина, 32',
+    brandName: 'ДОЛИНА ПРОКАТ',
+    startAddr: 'Старт: ул. Суворова, 3',
+    startAddrShort: 'ул. Суворова, 3',
     phoneDisplay: '8 952 646-24-24',
     phoneHref: 'tel:+79526462424',
     maxUrl: '',
@@ -239,6 +239,25 @@
     routeArka: { name: 'Маршрут Талицкая Арка (до 6 ч)', short: 'Талицкая Арка · до 6ч', priceKey: 'routeArka', passKey: 'pass3' }
   };
 
+  const GEAR_ADDONS = {
+    mask: { name: 'Маска', price: 300, qty: 0 },
+    helmet: { name: 'Шлем', price: 300, qty: 0 },
+    gloves: { name: 'Перчатки', price: 300, qty: 0 },
+    boots: { name: 'Ботинки бордовые', price: 500, qty: 0 }
+  };
+
+  function getGearSummary() {
+    let sum = 0;
+    const parts = [];
+    Object.values(GEAR_ADDONS).forEach((item) => {
+      if (item.qty > 0) {
+        sum += item.qty * item.price;
+        parts.push(`${item.name} ×${item.qty}`);
+      }
+    });
+    return { sum, text: parts.join(', ') };
+  }
+
   let calcState = { tour: 'tour2', sleds: 1, passengers: 0, destination: '' };
   let lastBookingText = '';
 
@@ -259,7 +278,8 @@
     const passPrice = Number(config[meta.passKey]);
 
     if (calcState.passengers > calcState.sleds) calcState.passengers = calcState.sleds;
-    const total = calcState.sleds * basePrice + calcState.passengers * passPrice;
+    const gear = getGearSummary();
+    const total = calcState.sleds * basePrice + calcState.passengers * passPrice + gear.sum;
 
     document.querySelectorAll('#calcTourPills .tour-pill').forEach((btn) => {
       btn.classList.toggle('is-active', btn.getAttribute('data-tour') === calcState.tour);
@@ -272,8 +292,9 @@
 
     const sledWord = calcState.sleds === 1 ? 'снегоход' : calcState.sleds < 5 ? 'снегохода' : 'снегоходов';
     const passPart = calcState.passengers > 0 ? ` + ${calcState.passengers} пасс.` : '';
+    const gearPart = gear.sum > 0 ? ` + экипировка ${rub(gear.sum)}` : '';
     const destPart = calcState.destination ? ` · ${calcState.destination}` : '';
-    calcBreakdownEl.textContent = `${calcState.sleds} ${sledWord}${passPart} · ${meta.name}${destPart}`;
+    calcBreakdownEl.textContent = `${calcState.sleds} ${sledWord}${passPart}${gearPart} · ${meta.name}${destPart}`;
 
     document.querySelectorAll('#bookingDestPills .dest-chip').forEach((btn) => {
       btn.classList.toggle('is-active', btn.getAttribute('data-bdest') === calcState.destination);
@@ -389,6 +410,28 @@
     }
   });
 
+  // Optional gear add-ons steppers (Маска 300, Шлем 300, Перчатки 300, Ботинки бордовые 500)
+  document.querySelectorAll('#gearAddonsGrid .addon-box').forEach((box) => {
+    const key = box.getAttribute('data-addon');
+    const valEl = box.querySelector('.js-addon-val');
+    box.querySelector('.js-addon-minus')?.addEventListener('click', () => {
+      if (GEAR_ADDONS[key] && GEAR_ADDONS[key].qty > 0) {
+        GEAR_ADDONS[key].qty -= 1;
+        valEl.textContent = String(GEAR_ADDONS[key].qty);
+        box.classList.toggle('is-active', GEAR_ADDONS[key].qty > 0);
+        updateCalculator();
+      }
+    });
+    box.querySelector('.js-addon-plus')?.addEventListener('click', () => {
+      if (GEAR_ADDONS[key] && GEAR_ADDONS[key].qty < 16) {
+        GEAR_ADDONS[key].qty += 1;
+        valEl.textContent = String(GEAR_ADDONS[key].qty);
+        box.classList.toggle('is-active', GEAR_ADDONS[key].qty > 0);
+        updateCalculator();
+      }
+    });
+  });
+
   const guestPhoneEl = document.getElementById('guestPhone');
   guestPhoneEl.addEventListener('input', (e) => {
     let d = e.target.value.replace(/\D/g, '');
@@ -416,17 +459,19 @@
     if (phone.replace(/\D/g, '').length < 11) { showToast('Введите корректный номер телефона'); guestPhoneEl.focus(); return; }
 
     const meta = TOUR_META[calcState.tour];
-    const total = calcState.sleds * Number(config[meta.priceKey]) + calcState.passengers * Number(config[meta.passKey]);
+    const gear = getGearSummary();
+    const total = calcState.sleds * Number(config[meta.priceKey]) + calcState.passengers * Number(config[meta.passKey]) + gear.sum;
     const dateVal = bookDateEl.value
       ? new Date(bookDateEl.value + 'T00:00:00').toLocaleDateString('ru-RU')
       : 'по согласованию';
     const timeVal = document.getElementById('bookTime').value;
 
     lastBookingText = [
-      'Заявка на снегоходный тур в Губахе (ул. Тюленина, 32):',
+      'Заявка на снегоходный тур — ДОЛИНА ПРОКАТ (Губаха, ул. Суворова, 3):',
       `• Тур: ${meta.name}`,
       calcState.destination ? `• Интересующая локация: ${calcState.destination}` : null,
       `• Снегоходов: ${calcState.sleds}, вторых пассажиров: ${calcState.passengers}`,
+      gear.sum > 0 ? `• Доп. экипировка: ${gear.text} (+${rub(gear.sum)})` : null,
       `• Итого: ${rub(total)}`,
       `• Дата и время: ${dateVal}, ${timeVal}`,
       `• Имя: ${name}`,
@@ -513,7 +558,7 @@
   document.getElementById('orderGiftBtn').addEventListener('click', () => {
     const { total, meta } = getGiftPrice();
     const text = [
-      'Заказ подарочного сертификата — ЭСКАРП Губаха:',
+      'Заказ подарочного сертификата — ДОЛИНА ПРОКАТ (Губаха):',
       `• Кому: ${giftState.recipient.trim() || 'Без имени'}`,
       `• Тур: ${meta.name}`,
       `• Мест: ${giftState.withPass ? 'На двоих (2-местный снегоход)' : 'На 1 человека'}`,
@@ -550,7 +595,7 @@
 
       ctx.fillStyle = '#DFB168';
       ctx.font = '800 24px Onest, Manrope, sans-serif';
-      ctx.fillText('ЭСКАРП · ГУБАХА', 72, 98);
+      ctx.fillText('DOLINA ПРОКАТ · ГУБАХА', 72, 98);
       ctx.fillStyle = 'rgba(255,255,255,0.72)';
       ctx.font = '600 19px Manrope, sans-serif';
       ctx.fillText('ПОДАРОЧНЫЙ СЕРТИФИКАТ · ЗИМНИЙ СЕЗОН', 72, 130);
@@ -603,7 +648,7 @@
       ctx.fillText(rub(total), canvas.width - 72, 562);
       ctx.fillStyle = 'rgba(255,255,255,0.8)';
       ctx.font = '600 20px Manrope, sans-serif';
-      ctx.fillText(`Губаха, ул. Тюленина, 32 · ${config.phoneDisplay}`, canvas.width - 72, 600);
+      ctx.fillText(`Губаха, ул. Суворова, 3 · ${config.phoneDisplay}`, canvas.width - 72, 600);
 
       try {
         const link = document.createElement('a');
