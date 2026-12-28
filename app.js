@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'gubaha_snegohod_cfg_v4';
+  const STORAGE_KEY = 'gubaha_snegohod_cfg_v9';
   const ADMIN_PIN = '5959';
 
   const DEFAULT_CONFIG = {
@@ -17,7 +17,12 @@
     tour2: 6000,
     pass2: 1000,
     tour3: 8000,
-    pass3: 1000
+    pass3: 1000,
+    routeKirovsky: 6000,
+    routeShahta: 6000,
+    routePlotina: 8000,
+    routeKg: 12000,
+    routeArka: 12000
   };
 
   function loadConfig() {
@@ -224,9 +229,14 @@
 
   /* ---------------- SIMPLE CALCULATOR & BOOKING ---------------- */
   const TOUR_META = {
-    tour1: { name: '1 час (до 10 км)', short: '1 час · до 10 км', priceKey: 'tour1', passKey: 'pass1' },
-    tour2: { name: '2 часа (до 18 км)', short: '2 часа · до 18 км', priceKey: 'tour2', passKey: 'pass2' },
-    tour3: { name: '3 часа (до 28 км)', short: '3 часа · до 28 км', priceKey: 'tour3', passKey: 'pass3' }
+    tour1: { name: '1 час · Гора Крестовая (до 10 км)', short: '1 час · Гора Крестовая', priceKey: 'tour1', passKey: 'pass1' },
+    tour2: { name: '2 часа · Гора Ладейная (до 18 км)', short: '2 часа · Гора Ладейная', priceKey: 'tour2', passKey: 'pass2' },
+    tour3: { name: '3 часа · Экспедиция (до 28 км)', short: '3 часа · до 28 км', priceKey: 'tour3', passKey: 'pass3' },
+    routeKirovsky: { name: 'Маршрут Кировский · Висячий мост (2 ч · 15 км)', short: 'Кировский · 2ч · 15 км', priceKey: 'routeKirovsky', passKey: 'pass2' },
+    routeShahta: { name: 'Маршрут Немецкая шахта (2 ч · 20 км)', short: 'Немецкая шахта · 2ч · 20 км', priceKey: 'routeShahta', passKey: 'pass2' },
+    routePlotina: { name: 'Маршрут Плотина (3 ч · 35 км)', short: 'Плотина · 3ч · 35 км', priceKey: 'routePlotina', passKey: 'pass3' },
+    routeKg: { name: 'Маршрут Каменный город (до 5 ч · 40 км)', short: 'Каменный город · до 5ч · 40 км', priceKey: 'routeKg', passKey: 'pass3' },
+    routeArka: { name: 'Маршрут Талицкая Арка (до 6 ч)', short: 'Талицкая Арка · до 6ч', priceKey: 'routeArka', passKey: 'pass3' }
   };
 
   let calcState = { tour: 'tour2', sleds: 1, passengers: 0, destination: '' };
@@ -288,8 +298,8 @@
     });
   });
 
-  // Destination card mini-thumbnail switcher + click main photo to open in lightbox
-  document.querySelectorAll('.dest-card').forEach((card) => {
+  // Card mini-thumbnail switcher + click main photo to open in lightbox (works on BOTH .tour-card and .dest-card!)
+  document.querySelectorAll('.dest-card, .dest-card-inline').forEach((card) => {
     const mainImg = card.querySelector('.dest-main-img');
     card.querySelectorAll('.dest-thumb[data-src]').forEach((thumb) => {
       thumb.addEventListener('click', () => {
@@ -411,12 +421,14 @@
     tour: 'tour2',
     withPass: false,
     recipient: 'Для Максима',
-    wish: 'С Новым годом! За яркими эмоциями в тайге'
+    wish: 'С Новым годом! За яркими эмоциями в тайге',
+    bg: 'snow-1-view.jpg'
   };
 
   const giftRecipientInput = document.getElementById('giftRecipient');
   const giftWishInput = document.getElementById('giftWish');
   const giftWithPassInput = document.getElementById('giftWithPass');
+  const certBgImg = document.getElementById('certBgImg');
 
   function getGiftPrice() {
     const meta = TOUR_META[giftState.tour];
@@ -430,6 +442,7 @@
     document.querySelectorAll('#giftTourRow .gift-pill').forEach((b) => {
       b.classList.toggle('is-active', b.getAttribute('data-gtour') === giftState.tour);
     });
+    if (certBgImg && giftState.bg) certBgImg.src = giftState.bg;
     document.getElementById('giftPassPriceLabel').textContent = `+${rub(pass)}`;
     document.getElementById('certRecipientView').textContent = giftState.recipient.trim() || 'Для особенного гостя';
     document.getElementById('certWishView').textContent = giftState.wish.trim() || 'Ярких эмоций на вершинах Губахи';
@@ -457,6 +470,8 @@
       document.querySelectorAll('#giftPresets .preset-chip').forEach((c) => c.classList.remove('is-active'));
       btn.classList.add('is-active');
       giftState.wish = btn.getAttribute('data-wish');
+      const bg = btn.getAttribute('data-bg');
+      if (bg) giftState.bg = bg;
       giftWishInput.value = giftState.wish;
       renderGift();
     });
@@ -567,46 +582,54 @@
         showToast('Сохраните скриншот сертификата или нажмите «Оформить»');
       }
     };
-    img.src = 'hero-crest.jpg';
+    img.src = giftState.bg || 'snow-1-view.jpg';
   });
 
-  /* ---------------- 29-PHOTO FILTERED GALLERY + LIGHTBOX ---------------- */
+  /* ---------------- 36-PHOTO FILTERED GALLERY + LIGHTBOX ---------------- */
   const ALL_GALLERY_ITEMS = [
+    // Каменный город (8)
+    { src: 'kg-3-turtle.jpg', cap: 'Каменный город · знаменитая скала «Черепаха»', cat: 'kg', best: true },
+    { src: 'kg-4-pano.jpg', cap: 'Каменный город · панорама заснеженных скал и тайги', cat: 'kg', best: true },
+    { src: 'kg-2-street.jpg', cap: 'Каменный город · снежные улицы между скал', cat: 'kg', best: true },
+    { src: 'kg-6-arch.jpg', cap: 'Каменный город · высокий каменный коридор', cat: 'kg', best: true },
+    { src: 'kg-7-giant.jpg', cap: 'Каменный город · масштаб уральских скал', cat: 'kg' },
+    { src: 'kg-5-slit.jpg', cap: 'Каменный город · узкая тропа в лабиринте', cat: 'kg' },
+    { src: 'kg-1-canyon.jpg', cap: 'Каменный город · проход в каменный лабиринт', cat: 'kg' },
+    { src: 'kg-8-ridge.jpg', cap: 'Каменный город · закатный свет на снежных елях', cat: 'kg' },
+    // Талицкая Арка (2)
+    { src: 'arka-1.jpg', cap: 'Талицкая Арка · команда внутри природного свода', cat: 'arka', best: true },
+    { src: 'arka-2.jpg', cap: 'Талицкая Арка · вид сквозь каменную арку на тайгу', cat: 'arka', best: true },
     // Sunny snowmobiles & trail (6)
-    { src: 'snow-4-column.jpg', cap: 'Колонна снегоходов по заснеженному хребту', cat: 'snow', best: true, wide: true },
     { src: 'snow-1-view.jpg', cap: 'Панорама бескрайней уральской тайги со смотровой', cat: 'snow', best: true },
+    { src: 'snow-4-column.jpg', cap: 'Колонна снегоходов по заснеженному хребту', cat: 'snow', best: true, wide: true },
     { src: 'snow-6-riders.jpg', cap: 'Живые эмоции на снегоходах IRBIS SF-200', cat: 'snow', best: true },
     { src: 'snow-2-trail.jpg', cap: 'Солнечная трасса среди заснеженных берёз', cat: 'snow' },
     { src: 'snow-3-forest.jpg', cap: 'Сказочный зимний лес под голубым небом', cat: 'snow' },
     { src: 'snow-5-group.jpg', cap: 'Групповой выезд по целине', cat: 'snow' },
-    // Каменный город (3)
-    { src: 'kg-3-turtle.jpg', cap: 'Каменный город · знаменитая скала «Черепаха»', cat: 'kg', best: true },
-    { src: 'kg-2-street.jpg', cap: 'Каменный город · снежные улицы между скал', cat: 'kg', best: true },
-    { src: 'kg-1-canyon.jpg', cap: 'Каменный город · проход в каменный лабиринт', cat: 'kg' },
-    // Усьва Столбы (3)
-    { src: 'usva-1-pillars.jpg', cap: 'Усьвинские столбы · вид на каньон реки Усьвы', cat: 'usva', best: true },
-    { src: 'usva-2-view.jpg', cap: 'Усьва Столбы · бесконечная долина зимней тайги', cat: 'usva' },
-    { src: 'usva-3-cliffs.jpg', cap: 'Усьвинские столбы · панорама с высоты 120 метров', cat: 'usva' },
     // Немецкая шахта (4)
     { src: 'shahta-1-ice.jpg', cap: 'Немецкая шахта · хрустальные ледяные сталагмиты', cat: 'shahta', best: true },
     { src: 'shahta-3-family.jpg', cap: 'Немецкая шахта · семейный выезд в ледяную штольню', cat: 'shahta', best: true },
     { src: 'shahta-4-exit.jpg', cap: 'Немецкая шахта · своды в пушистом инее', cat: 'shahta' },
     { src: 'shahta-2-entry.jpg', cap: 'Немецкая шахта · снегоходная тропа ко входу', cat: 'shahta' },
+    // Усьва Столбы (3)
+    { src: 'usva-1-pillars.jpg', cap: 'Усьвинские столбы · вид на каньон реки Усьвы', cat: 'usva', best: true },
+    { src: 'usva-2-view.jpg', cap: 'Усьва Столбы · бесконечная долина зимней тайги', cat: 'usva' },
+    { src: 'usva-3-cliffs.jpg', cap: 'Усьвинские столбы · панорама с высоты 120 метров', cat: 'usva' },
     // Рудянский хребет (3)
     { src: 'rud-2-ridge.jpg', cap: 'Рудянский хребет · золотой свет на снежных скалах', cat: 'rud', best: true },
-    { src: 'rud-3-sunset.jpg', cap: 'Рудянский хребет · незабываемый уральский закат', cat: 'rud', best: true },
+    { src: 'rud-3-sunset.jpg', cap: 'Рудянский хребет · незабываемый уральский закат', cat: 'rud' },
     { src: 'rud-1-riders.jpg', cap: 'Рудянский хребет · на вершине над тайгой', cat: 'rud' },
     // Кировский посёлок · Висячий мост (2)
     { src: 'most-1-bridge.jpg', cap: 'Кировский посёлок · Висячий мост через зимнюю реку', cat: 'most', best: true },
     { src: 'most-2-cliffs.jpg', cap: 'Кировский посёлок · заснеженные скалы у моста', cat: 'most' },
-    // Гора Крестовая, Ладейная и Косьва (8)
-    { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы', cat: 'crest', best: true, wide: true },
-    { src: 'hero-crest.jpg', cap: 'Гора Крестовая · 471,3 м', cat: 'crest' },
+    // Гора Крестовая, Плотина и Косьва (8)
+    { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы · маршрут Плотина', cat: 'crest', wide: true },
     { src: 'ridge-trail.jpg', cap: 'Снегоходная трасса вдоль скального хребта', cat: 'crest' },
     { src: 'pov-trail.jpg', cap: 'Вид с руля в сказочном лесу', cat: 'crest', forest: true },
     { src: 'kosva-panorama.jpg', cap: 'Вид с Ладейной горы на долину Косьвы', cat: 'crest' },
     { src: 'cave-ice.jpg', cap: 'Ледяные сталагмиты в Пещере Ладейной', cat: 'crest' },
     { src: 'karst-crater.jpg', cap: 'Карстовая воронка · 122 м × 38 м', cat: 'crest' },
+    { src: 'kosva-river.jpg', cap: 'Зимняя река Косьва со скал', cat: 'crest' },
     { src: 'frost-forest.jpg', cap: 'Снежные арки уральского леса', cat: 'crest' }
   ];
 
@@ -702,6 +725,10 @@
     document.getElementById('cfgPass2').value = config.pass2;
     document.getElementById('cfgTour3').value = config.tour3;
     document.getElementById('cfgPass3').value = config.pass3;
+    document.getElementById('cfgRouteKg').value = config.routeKg;
+    document.getElementById('cfgRouteArka').value = config.routeArka;
+    document.getElementById('cfgRoutePlotina').value = config.routePlotina;
+    document.getElementById('cfgRouteKirovsky').value = config.routeKirovsky;
     document.getElementById('cfgPhone').value = config.phoneDisplay;
     document.getElementById('cfgMaxUrl').value = config.maxUrl;
     document.getElementById('cfgVkUrl').value = config.vkUrl;
@@ -737,6 +764,11 @@
       pass2: Number(document.getElementById('cfgPass2').value) || DEFAULT_CONFIG.pass2,
       tour3: Number(document.getElementById('cfgTour3').value) || DEFAULT_CONFIG.tour3,
       pass3: Number(document.getElementById('cfgPass3').value) || DEFAULT_CONFIG.pass3,
+      routeKg: Number(document.getElementById('cfgRouteKg').value) || DEFAULT_CONFIG.routeKg,
+      routeArka: Number(document.getElementById('cfgRouteArka').value) || DEFAULT_CONFIG.routeArka,
+      routePlotina: Number(document.getElementById('cfgRoutePlotina').value) || DEFAULT_CONFIG.routePlotina,
+      routeKirovsky: Number(document.getElementById('cfgRouteKirovsky').value) || DEFAULT_CONFIG.routeKirovsky,
+      routeShahta: Number(document.getElementById('cfgRouteKirovsky').value) || DEFAULT_CONFIG.routeShahta,
       phoneDisplay: document.getElementById('cfgPhone').value.trim() || DEFAULT_CONFIG.phoneDisplay,
       maxUrl: document.getElementById('cfgMaxUrl').value.trim(),
       vkUrl: document.getElementById('cfgVkUrl').value.trim() || DEFAULT_CONFIG.vkUrl

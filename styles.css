@@ -2455,6 +2455,84 @@ h1, h2, h3, h4 {
   display: block;
 }
 
+.hero__bg-img--man {
+  object-position: center 44%;
+}
+
+.dest-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dest-title-row h3 {
+  margin-bottom: 0;
+}
+
+.dest-price {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ember);
+  white-space: nowrap;
+}
+
+.dest-price--req {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dest-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dest-specs span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.tour-pills--wide {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 980px) {
+  .tour-pills--wide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.gift-tour-row--many {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tour-card .dest-thumbs {
+  padding: 10px 16px 0;
+}
+
+.tour-card .dest-thumb {
+  width: 48px;
+  height: 36px;
+}
+
+@media (max-width: 680px) {
+  .gift-tour-row--many {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* BOOKING DESTINATION CHIPS */
 .dest-select-row {
   display: flex;

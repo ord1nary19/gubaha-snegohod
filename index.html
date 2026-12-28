@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Снегоходные туры в Губахе — Прокат 2-местных снегоходов · ЭСКАРП</title>
-  <meta name="description" content="Прокат 2-местных снегоходов в Губахе: маршруты на 1, 2 и 3 часа от 3 000 ₽. Гора Крестовая, Каменный город, Усьвинские столбы, Немецкая шахта, Рудянский хребет и Висячий мост. Старт с ул. Тюленина, 32." />
+  <meta name="description" content="Прокат 2-местных снегоходов в Губахе: маршруты от 3 000 ₽. Лайт 1 ч, Кировский 6 000 ₽, Немецкая шахта 6 000 ₽, Плотина 8 000 ₽, Каменный город 12 000 ₽, Талицкая Арка 12 000 ₽. Старт с ул. Тюленина, 32." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2313222E'/%3E%3Cpath d='M12 46L28 20L38 35L44 26L54 46H12Z' fill='none' stroke='%23E05A2B' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- HEADER -->
@@ -30,7 +30,7 @@
 
       <nav class="nav" aria-label="Навигация">
         <a href="#tours">Тарифы</a>
-        <a href="#destinations">Локации (5)</a>
+        <a href="#destinations">Маршруты (7)</a>
         <a href="#gallery">Фото и видео</a>
         <a href="#booking">Запись</a>
         <a href="#gift" class="nav__gift">Сертификаты</a>
@@ -50,8 +50,8 @@
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="container mobile-menu__inner">
         <a href="#tours">Тарифы на 1, 2 и 3 часа</a>
-        <a href="#destinations">5 легендарных локаций</a>
-        <a href="#gallery">29 реальных фото + видео</a>
+        <a href="#destinations">7 фирменных маршрутов</a>
+        <a href="#gallery">36 реальных фото + видео</a>
         <a href="#booking">Быстрая запись</a>
         <a href="#gift">Подарочный сертификат</a>
         <a href="#location">Адрес и контакты</a>
@@ -68,7 +68,7 @@
     <!-- HERO: CLEAN, VISUAL, LIGHT TO READ -->
     <section class="hero">
       <div class="hero__backdrop">
-        <img src="hero-crest.jpg" alt="Вершина горы Крестовой в Губахе — снегоходные туры" class="hero__bg-img" width="1280" height="960" />
+        <img src="snow-1-view.jpg" alt="Снегоходные туры в Губахе — панорама зимней уральской тайги" class="hero__bg-img hero__bg-img--man" width="1280" height="1600" />
         <div class="hero__scrim"></div>
         <canvas id="snowCanvas" class="hero__snow" aria-hidden="true"></canvas>
       </div>
@@ -96,7 +96,7 @@
           </h1>
 
           <p class="hero__lead">
-            Гора Крестовая, Каменный город, Усьвинские столбы, Немецкая шахта, Рудянский хребет и Висячий мост. Можно <strong>вдвоём на одном снегоходе</strong> (до 150 кг) — едем с гидом, подходит новичкам.
+            Каменный город, Талицкая Арка, Плотина, Кировский Висячий мост, Немецкая шахта, Усьвинские столбы и Рудянский хребет. Можно <strong>вдвоём на одном снегоходе</strong> (до 150 кг) — едем с гидом, подходит новичкам.
           </p>
 
           <div class="hero__actions">
@@ -116,8 +116,8 @@
               <span>за снегоход (до 2 чел.)</span>
             </div>
             <div class="hero-stat">
-              <strong>1 – 3 часа</strong>
-              <span>3 000 / 6 000 / 8 000 ₽</span>
+              <strong>1 – 6 часов</strong>
+              <span>от 3 000 до 12 000 ₽</span>
             </div>
             <div class="hero-stat">
               <strong>Тюленина, 32</strong>
@@ -139,7 +139,7 @@
             </div>
             <p>Короткий инструктаж за 5 минут перед выездом — управлять сможет каждый.</p>
             <div class="hero-pov__foot">
-              <a href="#gallery" class="hero-pov__link">Смотреть 29 фото и видео →</a>
+              <a href="#gallery" class="hero-pov__link">Смотреть 36 фото и видео →</a>
             </div>
           </div>
         </aside>
@@ -157,15 +157,22 @@
 
         <div class="tours-grid">
           <!-- TOUR 1 -->
-          <article class="tour-card">
+          <article class="tour-card dest-card-inline">
             <div class="tour-card__media tour-card__media--forest">
-              <img src="snow-6-riders.jpg" alt="Часовой тур на гору Крестовую и по лесу" loading="lazy" />
+              <img src="snow-6-riders.jpg" alt="1 час · Гора Крестовая и сказочный заснеженный лес" class="dest-main-img" loading="lazy" />
               <span class="tour-chip">2 места · до 150 кг</span>
               <span class="tour-dist">1 час · до 10 км</span>
             </div>
+            <div class="dest-thumbs">
+              <button type="button" class="dest-thumb is-active" data-src="snow-6-riders.jpg" aria-label="Райдеры на снегоходах"><img src="snow-6-riders.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="pov-trail.jpg" aria-label="Вид с руля в лесу"><img src="pov-trail.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="snow-3-forest.jpg" aria-label="Сказочный заснеженный лес"><img src="snow-3-forest.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="frost-forest.jpg" aria-label="Снежные арки"><img src="frost-forest.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="snow-2-trail.jpg" aria-label="Солнечная трасса"><img src="snow-2-trail.jpg" alt="" loading="lazy" /></button>
+            </div>
             <div class="tour-card__body">
               <div class="tour-card__title-row">
-                <h3>1 час · Лайт</h3>
+                <h3>1 час · Гора Крестовая</h3>
                 <strong class="tour-price" data-bind-price="tour1">3 000 ₽</strong>
               </div>
               <p class="tour-card__sub">Идеальный первый выезд для новичков, пар и семей с детьми. Спокойная лесная тропа, подъём на вершину Крестовой и остановка для ярких кадров.</p>
@@ -183,22 +190,29 @@
             </div>
           </article>
 
-          <!-- TOUR 2 (POPULAR) -->
-          <article class="tour-card tour-card--featured">
+          <!-- TOUR 2 (ГОРА ЛАДЕЙНАЯ) -->
+          <article class="tour-card tour-card--featured dest-card-inline">
             <div class="tour-card__media">
-              <img src="kosva-panorama.jpg" alt="Двухчасовой тур на Ладейную гору и в пещеру" loading="lazy" />
-              <span class="tour-chip tour-chip--fire">Хит · 2 места · до 150 кг</span>
+              <img src="kosva-panorama.jpg" alt="2 часа · Гора Ладейная и Пещера Ладейная" class="dest-main-img" loading="lazy" />
+              <span class="tour-chip tour-chip--fire">2 места · до 150 кг</span>
               <span class="tour-dist">2 часа · до 18 км</span>
+            </div>
+            <div class="dest-thumbs">
+              <button type="button" class="dest-thumb is-active" data-src="kosva-panorama.jpg" aria-label="Гора Ладейная"><img src="kosva-panorama.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="cave-ice.jpg" aria-label="Пещера Ладейная со сталагмитами"><img src="cave-ice.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kosva-river.jpg" aria-label="Река Косьва со скал"><img src="kosva-river.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="ravine-view.jpg" aria-label="Ладейный лог"><img src="ravine-view.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="snow-4-column.jpg" aria-label="Колонна снегоходов"><img src="snow-4-column.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="tour-card__body">
               <div class="tour-card__title-row">
-                <h3>2 часа · Хит</h3>
+                <h3>2 часа · Гора Ладейная</h3>
                 <strong class="tour-price" data-bind-price="tour2">6 000 ₽</strong>
               </div>
-              <p class="tour-card__sub">Самый популярный маршрут сезона: за два часа проедете по тайге, подниметесь на видовые скалы над рекой Косьвой и заглянете в зимнюю пещеру.</p>
+              <p class="tour-card__sub">Насыщенный маршрут по тайге: подниметесь на видовые скалы горы Ладейной над рекой Косьвой и заглянете в зимнюю пещеру.</p>
               <ul class="tour-points">
                 <li>Гора Крестовая и спуск через заснеженный Ладейный лог</li>
-                <li>Ладейная гора — головокружительные виды на Косьву</li>
+                <li>Гора Ладейная — головокружительные виды на реку Косьву</li>
                 <li>Пещера Ладейная с настоящими ледяными сталагмитами</li>
                 <li>Остановки на смотровых точках для фото и видео</li>
               </ul>
@@ -211,12 +225,19 @@
             </div>
           </article>
 
-          <!-- TOUR 3 (8 000 ₽) -->
-          <article class="tour-card">
+          <!-- TOUR 3 (3 ЧАСА · ЭКСПЕДИЦИЯ — 8 000 ₽) -->
+          <article class="tour-card dest-card-inline">
             <div class="tour-card__media">
-              <img src="karst-crater.jpg" alt="Трёхчасовой тур до Карстовой воронки" loading="lazy" />
+              <img src="karst-crater.jpg" alt="3 часа · Экспедиция до Карстовой воронки" class="dest-main-img" loading="lazy" />
               <span class="tour-chip">Максимум · 2 места · до 150 кг</span>
               <span class="tour-dist">3 часа · до 28 км</span>
+            </div>
+            <div class="dest-thumbs">
+              <button type="button" class="dest-thumb is-active" data-src="karst-crater.jpg" aria-label="Карстовая воронка"><img src="karst-crater.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kosva-valley.jpg" aria-label="Зимняя долина Косьвы"><img src="kosva-valley.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="ridge-trail.jpg" aria-label="Снегоход у скального хребта"><img src="ridge-trail.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="snow-5-group.jpg" aria-label="Групповой выезд"><img src="snow-5-group.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kosva-bend.jpg" aria-label="Панорама долины"><img src="kosva-bend.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="tour-card__body">
               <div class="tour-card__title-row">
@@ -225,7 +246,7 @@
               </div>
               <p class="tour-card__sub">Максимум драйва и дикой уральской тайги. За три часа увидите главные природные памятники окрестностей Губахи и вдоволь накатаетесь по снежным хребтам.</p>
               <ul class="tour-points">
-                <li>Вся программа 2-часового тура (Крестовая, Ладейная, пещера)</li>
+                <li>Гора Крестовая, Ладейная гора и Пещера Ладейная</li>
                 <li>Российская пещера и дикие участки зимнего лога</li>
                 <li>Гигантская Карстовая воронка 122 м × 38 м</li>
                 <li>Комфортный темп — время на отдых, чай и фото</li>
@@ -242,65 +263,140 @@
       </div>
     </section>
 
-    <!-- NEW SECTION: 5 LEGENDARY DESTINATIONS (КАМЕННЫЙ ГОРОД, УСЬВА СТОЛБЫ, НЕМЕЦКАЯ ШАХТА, РУДЯНСКИЙ ХРЕБЕТ, ВИСЯЧИЙ МОСТ) -->
+    <!-- 7 NAMED TOURS WITH EXACT PRICES, TIME & KM -->
     <section class="section section--tinted" id="destinations">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">5 легендарных локаций Пермского края</span>
-          <h2>Куда ещё ездим на снегоходах</h2>
-          <p>Листайте реальные фото внутри каждой карточки, смотрите живое видео с Висячего моста и выбирайте направление — подберём удобное время и маршрут для вашей компании.</p>
+          <span class="section-kicker">Фирменные туры с точными ценами и пробегом</span>
+          <h2>Все снегоходные туры по локациям</h2>
+          <p>Листайте реальные фото прямо на карточке каждого тура и жмите <strong>«Выбрать тур»</strong> — цена, время и километраж сразу подставятся в заявку.</p>
         </div>
 
         <div class="dest-grid">
-          <!-- 1. КАМЕННЫЙ ГОРОД -->
-          <article class="dest-card" data-dest="Каменный город">
+          <!-- 1. ТУР «КАМЕННЫЙ ГОРОД» (до 5 ч · 40 км · 12 000 ₽) -->
+          <article class="dest-card dest-card--wide" data-dest="Каменный город">
             <div class="dest-card__media">
-              <img src="kg-3-turtle.jpg" alt="Каменный город зимой — скалы и снежный лабиринт" class="dest-main-img" loading="lazy" />
-              <span class="dest-badge">Скальный лабиринт</span>
-              <span class="dest-count">3 фото</span>
+              <img src="kg-3-turtle.jpg" alt="Тур Каменный город — скалы и снежный лабиринт" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge dest-badge--fire">Тур · до 5 часов · 40 км</span>
+              <span class="dest-count">8 фото</span>
             </div>
             <div class="dest-thumbs">
               <button type="button" class="dest-thumb is-active" data-src="kg-3-turtle.jpg" aria-label="Скала Черепаха"><img src="kg-3-turtle.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kg-4-pano.jpg" aria-label="Панорама Каменного города"><img src="kg-4-pano.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="kg-2-street.jpg" aria-label="Каменная улица"><img src="kg-2-street.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="kg-1-canyon.jpg" aria-label="Узкий проход между скал"><img src="kg-1-canyon.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kg-6-arch.jpg" aria-label="Каменный коридор"><img src="kg-6-arch.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kg-7-giant.jpg" aria-label="Гигантские скалы"><img src="kg-7-giant.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="dest-card__body">
-              <h3>Каменный город</h3>
-              <p>Знаменитый скальный лабиринт Урала: узкие снежные «улочки» между гигантскими каменными глыбами, скала «Черепаха» и панорама зимней тайги с высоты.</p>
+              <div class="dest-title-row">
+                <h3>Тур «Каменный город»</h3>
+                <strong class="dest-price" data-bind-price="routeKg">12 000 ₽</strong>
+              </div>
+              <div class="dest-specs">
+                <span>⏱ До 5 часов</span>
+                <span>📍 Пробег 40 км</span>
+                <span>👥 2 места · до 150 кг</span>
+              </div>
+              <p>Большое путешествие к знаменитому скальному лабиринту Пермского края: узкие снежные «улочки» между гигантскими глыбами, скала «Черепаха» и потрясающие панорамы тайги.</p>
               <div class="dest-card__foot">
-                <span class="dest-meta">2 места · до 150 кг · с гидом</span>
-                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Каменный город">Хочу сюда →</button>
+                <span class="dest-meta">Цена за снегоход · гид включён</span>
+                <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="routeKg">Выбрать тур →</button>
               </div>
             </div>
           </article>
 
-          <!-- 2. УСЬВА СТОЛБЫ -->
-          <article class="dest-card" data-dest="Усьва Столбы">
+          <!-- 2. ТУР «ТАЛИЦКАЯ АРКА» (до 6 ч · 12 000 ₽) -->
+          <article class="dest-card dest-card--wide" data-dest="Талицкая Арка">
             <div class="dest-card__media">
-              <img src="usva-1-pillars.jpg" alt="Усьвинские столбы зимой — вид на каньон реки Усьвы" class="dest-main-img" loading="lazy" />
-              <span class="dest-badge dest-badge--fire">Панорама 120 м</span>
+              <img src="arka-1.jpg" alt="Тур Талицкая Арка — природная каменная арка в тайге" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge dest-badge--fire">Тур · до 6 часов</span>
+              <span class="dest-count">2 фото</span>
+            </div>
+            <div class="dest-thumbs">
+              <button type="button" class="dest-thumb is-active" data-src="arka-1.jpg" aria-label="Группа под Талицкой Аркой"><img src="arka-1.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="arka-2.jpg" aria-label="Вид сквозь Талицкую Арку"><img src="arka-2.jpg" alt="" loading="lazy" /></button>
+            </div>
+            <div class="dest-card__body">
+              <div class="dest-title-row">
+                <h3>Тур «Талицкая Арка»</h3>
+                <strong class="dest-price" data-bind-price="routeArka">12 000 ₽</strong>
+              </div>
+              <div class="dest-specs">
+                <span>⏱ До 6 часов</span>
+                <span>🌲 Дикая тайга</span>
+                <span>👥 2 места · до 150 кг</span>
+              </div>
+              <p>Настоящая зимняя экспедиция к величественной природной скальной арке в глухом уральском лесу. Глубокий снег, дикая природа и запоминающиеся групповые кадры прямо под каменным сводом.</p>
+              <div class="dest-card__foot">
+                <span class="dest-meta">Цена за снегоход · гид включён</span>
+                <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="routeArka">Выбрать тур →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. ТУР «ПЛОТИНА» (3 ч · 35 км · 8 000 ₽) -->
+          <article class="dest-card" data-dest="Плотина">
+            <div class="dest-card__media">
+              <img src="kosva-bend.jpg" alt="Тур Плотина — 3 часа и 35 км по зимней долине" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge">Тур · 3 часа · 35 км</span>
               <span class="dest-count">3 фото</span>
             </div>
             <div class="dest-thumbs">
-              <button type="button" class="dest-thumb is-active" data-src="usva-1-pillars.jpg" aria-label="Усьвинские столбы"><img src="usva-1-pillars.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="usva-2-view.jpg" aria-label="Долина реки Усьвы"><img src="usva-2-view.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="usva-3-cliffs.jpg" aria-label="Зимняя Усьва со скал"><img src="usva-3-cliffs.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb is-active" data-src="kosva-bend.jpg" aria-label="Долина и река"><img src="kosva-bend.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="kosva-river.jpg" aria-label="Зимняя Косьва"><img src="kosva-river.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="ridge-trail.jpg" aria-label="Снегоходная трасса"><img src="ridge-trail.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="dest-card__body">
-              <h3>Усьва Столбы</h3>
-              <p>Величественные 120-метровые скалы над заснеженным каньоном реки Усьвы — одно из самых зрелищных и фотогеничных мест Пермского края.</p>
+              <div class="dest-title-row">
+                <h3>Тур «Плотина»</h3>
+                <strong class="dest-price" data-bind-price="routePlotina">8 000 ₽</strong>
+              </div>
+              <div class="dest-specs">
+                <span>⏱ 3 часа</span>
+                <span>📍 Пробег 35 км</span>
+              </div>
+              <p>Динамичный трёхчасовой тур на 35 километров для тех, кто хочет по-настоящему накататься по снежным просторам и долинным трассам.</p>
               <div class="dest-card__foot">
-                <span class="dest-meta">2 места · до 150 кг · с гидом</span>
-                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Усьва Столбы">Хочу сюда →</button>
+                <span class="dest-meta">2 места · до 150 кг</span>
+                <button type="button" class="btn btn--outline btn--sm js-pick-tour" data-tour="routePlotina">Выбрать тур →</button>
               </div>
             </div>
           </article>
 
-          <!-- 3. НЕМЕЦКАЯ ШАХТА -->
+          <!-- 4. ТУР «КИРОВСКИЙ» · ВИСЯЧИЙ МОСТ (2 ч · 15 км · 6 000 ₽) -->
+          <article class="dest-card" data-dest="Кировский">
+            <div class="dest-card__media">
+              <img src="most-1-bridge.jpg" alt="Тур Кировский — Висячий мост через зимнюю реку" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge">Тур · 2 часа · 15 км · ▶ Видео</span>
+              <span class="dest-count">2 фото + видео</span>
+            </div>
+            <div class="dest-thumbs">
+              <button type="button" class="dest-thumb is-active" data-src="most-1-bridge.jpg" aria-label="Висячий мост зимой"><img src="most-1-bridge.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="most-2-cliffs.jpg" aria-label="Вид на скалы с моста"><img src="most-2-cliffs.jpg" alt="" loading="lazy" /></button>
+              <a href="#bridgeVideoBox" class="dest-thumb dest-thumb--video" aria-label="Смотреть видео с Висячего моста">▶ Видео</a>
+            </div>
+            <div class="dest-card__body">
+              <div class="dest-title-row">
+                <h3>Тур «Кировский»</h3>
+                <strong class="dest-price" data-bind-price="routeKirovsky">6 000 ₽</strong>
+              </div>
+              <div class="dest-specs">
+                <span>⏱ 2 часа</span>
+                <span>📍 Пробег 15 км</span>
+              </div>
+              <p>Атмосферный тур к Висячему мосту через замёрзшую реку прямо у заснеженных скал — любимая точка для живых видео и семейных прогулок.</p>
+              <div class="dest-card__foot">
+                <span class="dest-meta">2 места · до 150 кг</span>
+                <button type="button" class="btn btn--outline btn--sm js-pick-tour" data-tour="routeKirovsky">Выбрать тур →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. ТУР «НЕМЕЦКАЯ ШАХТА» (2 ч · 20 км · 6 000 ₽) -->
           <article class="dest-card" data-dest="Немецкая шахта">
             <div class="dest-card__media">
-              <img src="shahta-1-ice.jpg" alt="Немецкая шахта — ледяные сталагмиты и иней на сводах" class="dest-main-img" loading="lazy" />
-              <span class="dest-badge">Ледяные сталагмиты</span>
+              <img src="shahta-1-ice.jpg" alt="Тур Немецкая шахта — ледяные сталагмиты" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge">Тур · 2 часа · 20 км</span>
               <span class="dest-count">4 фото</span>
             </div>
             <div class="dest-thumbs">
@@ -310,55 +406,70 @@
               <button type="button" class="dest-thumb" data-src="shahta-2-entry.jpg" aria-label="Тропа ко входу"><img src="shahta-2-entry.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="dest-card__body">
-              <h3>Немецкая шахта</h3>
-              <p>Старинная штольня в глубине зимнего леса, где морозы создают хрустальный зал с десятками прозрачных ледяных сталагмитов и пушистым инеем на потолке.</p>
+              <div class="dest-title-row">
+                <h3>Тур «Немецкая шахта»</h3>
+                <strong class="dest-price" data-bind-price="routeShahta">6 000 ₽</strong>
+              </div>
+              <div class="dest-specs">
+                <span>⏱ 2 часа</span>
+                <span>📍 Пробег 20 км</span>
+              </div>
+              <p>Старинная штольня в глубине зимнего леса, превращённая морозами в хрустальный зал с десятками прозрачных ледяных сталагмитов и пушистым инеем.</p>
               <div class="dest-card__foot">
-                <span class="dest-meta">2 места · до 150 кг · подходит детям</span>
-                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Немецкая шахта">Хочу сюда →</button>
+                <span class="dest-meta">2 места · до 150 кг · детям ✓</span>
+                <button type="button" class="btn btn--outline btn--sm js-pick-tour" data-tour="routeShahta">Выбрать тур →</button>
               </div>
             </div>
           </article>
 
-          <!-- 4. РУДЯНСКИЙ ХРЕБЕТ -->
-          <article class="dest-card dest-card--wide" data-dest="Рудянский хребет">
+          <!-- 6. ТУР «УСЬВА СТОЛБЫ» -->
+          <article class="dest-card dest-card--wide" data-dest="Усьва Столбы">
             <div class="dest-card__media">
-              <img src="rud-2-ridge.jpg" alt="Рудянский хребет на закате в Губахе" class="dest-main-img" loading="lazy" />
-              <span class="dest-badge dest-badge--fire">Лучшие закаты</span>
+              <img src="usva-1-pillars.jpg" alt="Тур Усьва Столбы — вид на каньон реки Усьвы" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge">Тур · Панорама 120 м</span>
               <span class="dest-count">3 фото</span>
             </div>
             <div class="dest-thumbs">
-              <button type="button" class="dest-thumb is-active" data-src="rud-2-ridge.jpg" aria-label="Заснеженный Рудянский хребет"><img src="rud-2-ridge.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="rud-3-sunset.jpg" aria-label="Закат над хребтом"><img src="rud-3-sunset.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="rud-1-riders.jpg" aria-label="Райдеры на вершине"><img src="rud-1-riders.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb is-active" data-src="usva-1-pillars.jpg" aria-label="Усьвинские столбы"><img src="usva-1-pillars.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="usva-2-view.jpg" aria-label="Долина реки Усьвы"><img src="usva-2-view.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="usva-3-cliffs.jpg" aria-label="Зимняя Усьва со скал"><img src="usva-3-cliffs.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="dest-card__body">
-              <h3>Рудянский хребет</h3>
-              <p>Открытый заснеженный хребет с простором на десятки километров. Идеален для прогулок на золотом зимнем закате и свободного катания по верхам.</p>
+              <div class="dest-title-row">
+                <h3>Тур «Усьва Столбы»</h3>
+                <span class="dest-price dest-price--req">по запросу</span>
+              </div>
+              <p>Величественные 120-метровые скалы над заснеженным каньоном реки Усьвы — одно из самых зрелищных и фотогеничных мест Пермского края.</p>
               <div class="dest-card__foot">
                 <span class="dest-meta">2 места · до 150 кг · с гидом</span>
-                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Рудянский хребет">Хочу сюда →</button>
+                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Усьва Столбы">Узнать цену →</button>
               </div>
             </div>
           </article>
 
-          <!-- 5. КИРОВСКИЙ ПОСЁЛОК · ВИСЯЧИЙ МОСТ (+ VIDEO) -->
-          <article class="dest-card dest-card--wide" data-dest="Кировский посёлок · Висячий мост">
+          <!-- 7. ТУР «РУДЯНСКИЙ ХРЕБЕТ» -->
+          <article class="dest-card dest-card--wide" data-dest="Рудянский хребет">
             <div class="dest-card__media">
-              <img src="most-1-bridge.jpg" alt="Кировский посёлок — Висячий мост через зимнюю реку" class="dest-main-img" loading="lazy" />
-              <span class="dest-badge">Фото + живое видео ▶</span>
-              <span class="dest-count">2 фото + видео</span>
+              <img src="rud-3-sunset.jpg" alt="Тур Рудянский хребет — идеальный зимний закат над горой" class="dest-main-img" loading="lazy" />
+              <span class="dest-badge dest-badge--fire">Тур · Идеальный закат</span>
+              <span class="dest-count">5 фото</span>
             </div>
             <div class="dest-thumbs">
-              <button type="button" class="dest-thumb is-active" data-src="most-1-bridge.jpg" aria-label="Висячий мост зимой"><img src="most-1-bridge.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="most-2-cliffs.jpg" aria-label="Вид на скалы с моста"><img src="most-2-cliffs.jpg" alt="" loading="lazy" /></button>
-              <a href="#bridgeVideoBox" class="dest-thumb dest-thumb--video" aria-label="Смотреть видео с Висячего моста">▶ Видео</a>
+              <button type="button" class="dest-thumb is-active" data-src="rud-3-sunset.jpg" aria-label="Закат над Рудянским хребтом"><img src="rud-3-sunset.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="rud-2-ridge.jpg" aria-label="Заснеженный хребет"><img src="rud-2-ridge.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="rud-1-riders.jpg" aria-label="Райдеры на вершине"><img src="rud-1-riders.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="snow-4-column.jpg" aria-label="Колонна по хребту"><img src="snow-4-column.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="snow-2-trail.jpg" aria-label="Снежная тропа"><img src="snow-2-trail.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="dest-card__body">
-              <h3>Кировский посёлок · Висячий мост</h3>
-              <p>Атмосферный подвесной мост через замёрзшую реку прямо у заснеженных скал — любимая точка для живых видео и душевных зимних кадров.</p>
+              <div class="dest-title-row">
+                <h3>Тур «Рудянский хребет»</h3>
+                <span class="dest-price dest-price--req">по запросу</span>
+              </div>
+              <p>Открытый заснеженный хребет с панорамой на десятки километров вокруг. Идеальный зимний закат над горами, бескрайняя тайга и свободное катание по верхам.</p>
               <div class="dest-card__foot">
                 <span class="dest-meta">2 места · до 150 кг · с гидом</span>
-                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Кировский посёлок · Висячий мост">Хочу сюда →</button>
+                <button type="button" class="btn btn--outline btn--sm js-pick-dest" data-dest-name="Рудянский хребет">Узнать цену →</button>
               </div>
             </div>
           </article>
@@ -366,25 +477,26 @@
       </div>
     </section>
 
-    <!-- 29 REAL PHOTOS + BRIDGE VIDEO GALLERY WITH LOCATION FILTERS -->
+    <!-- 36 REAL PHOTOS + BRIDGE VIDEO GALLERY WITH LOCATION FILTERS -->
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">29 реальных фото и видео с наших выездов</span>
+          <span class="section-kicker">36 реальных фото и видео с наших выездов</span>
           <h2>Посмотрите, какие виды ждут вас на маршрутах</h2>
           <p>Переключайте локации ниже или нажмите на любое фото, чтобы открыть его во весь экран.</p>
         </div>
 
         <div class="gal-filters" id="galFilters" role="tablist" aria-label="Фильтр фото по локациям">
-          <button type="button" class="gal-pill is-active" data-gcat="best">Лучшие (12)</button>
+          <button type="button" class="gal-pill is-active" data-gcat="best">Лучшие (14)</button>
+          <button type="button" class="gal-pill" data-gcat="kg">Каменный город (8)</button>
+          <button type="button" class="gal-pill" data-gcat="arka">Талицкая Арка (2)</button>
           <button type="button" class="gal-pill" data-gcat="snow">Снегоходы (6)</button>
-          <button type="button" class="gal-pill" data-gcat="kg">Каменный город (3)</button>
-          <button type="button" class="gal-pill" data-gcat="usva">Усьва Столбы (3)</button>
           <button type="button" class="gal-pill" data-gcat="shahta">Немецкая шахта (4)</button>
+          <button type="button" class="gal-pill" data-gcat="usva">Усьва Столбы (3)</button>
           <button type="button" class="gal-pill" data-gcat="rud">Рудянский хребет (3)</button>
           <button type="button" class="gal-pill" data-gcat="most">Висячий мост (2)</button>
-          <button type="button" class="gal-pill" data-gcat="crest">Крестовая и Косьва (8)</button>
-          <button type="button" class="gal-pill" data-gcat="all">Все 29 фото</button>
+          <button type="button" class="gal-pill" data-gcat="crest">Крестовая и Плотина (8)</button>
+          <button type="button" class="gal-pill" data-gcat="all">Все 36 фото</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid"></div>
@@ -396,7 +508,7 @@
             <h3>Кировский посёлок · Висячий мост</h3>
             <p>Никаких фильтров — так выглядят наши выезды вживую. Нажмите Play, чтобы почувствовать атмосферу зимнего Урала.</p>
             <div class="video-feature__actions">
-              <button type="button" class="btn btn--accent btn--sm js-pick-dest" data-dest-name="Кировский посёлок · Висячий мост">Поехать на этот маршрут</button>
+              <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="routeKirovsky">Выбрать Кировский · 6 000 ₽</button>
               <button type="button" class="btn btn--outline btn--sm js-max-link">Спросить в MAX</button>
             </div>
           </div>
@@ -421,19 +533,39 @@
         <div class="booking-grid">
           <div class="calc-card">
             <div class="calc-block">
-              <span class="calc-label">1. Тур</span>
-              <div class="tour-pills" id="calcTourPills">
+              <span class="calc-label">1. Выберите маршрут или тариф</span>
+              <div class="tour-pills tour-pills--wide" id="calcTourPills">
                 <button type="button" class="tour-pill" data-tour="tour1">
-                  <strong>1 час</strong>
+                  <strong>1 ч · Крестовая</strong>
                   <span data-bind-price="tour1">3 000 ₽</span>
                 </button>
                 <button type="button" class="tour-pill is-active" data-tour="tour2">
-                  <strong>2 часа</strong>
+                  <strong>2 ч · Ладейная</strong>
                   <span data-bind-price="tour2">6 000 ₽</span>
                 </button>
                 <button type="button" class="tour-pill" data-tour="tour3">
-                  <strong>3 часа</strong>
+                  <strong>3 ч · Экспедиция</strong>
                   <span data-bind-price="tour3">8 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill" data-tour="routeKirovsky">
+                  <strong>Кировский · 2ч</strong>
+                  <span data-bind-price="routeKirovsky">6 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill" data-tour="routeShahta">
+                  <strong>Нем. шахта · 2ч</strong>
+                  <span data-bind-price="routeShahta">6 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill" data-tour="routePlotina">
+                  <strong>Плотина · 3ч</strong>
+                  <span data-bind-price="routePlotina">8 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill" data-tour="routeKg">
+                  <strong>Кам. город · 5ч</strong>
+                  <span data-bind-price="routeKg">12 000 ₽</span>
+                </button>
+                <button type="button" class="tour-pill" data-tour="routeArka">
+                  <strong>Тал. Арка · 6ч</strong>
+                  <span data-bind-price="routeArka">12 000 ₽</span>
                 </button>
               </div>
             </div>
@@ -465,14 +597,11 @@
             </div>
 
             <div class="calc-block">
-              <span class="calc-label">2. Интересующая локация (по желанию)</span>
+              <span class="calc-label">2. Доп. пожелание по локации</span>
               <div class="dest-select-row" id="bookingDestPills">
-                <button type="button" class="dest-chip is-active" data-bdest="">Стандартный маршрут</button>
-                <button type="button" class="dest-chip" data-bdest="Каменный город">Каменный город</button>
+                <button type="button" class="dest-chip is-active" data-bdest="">Без доп. локации</button>
                 <button type="button" class="dest-chip" data-bdest="Усьва Столбы">Усьва Столбы</button>
-                <button type="button" class="dest-chip" data-bdest="Немецкая шахта">Немецкая шахта</button>
                 <button type="button" class="dest-chip" data-bdest="Рудянский хребет">Рудянский хребет</button>
-                <button type="button" class="dest-chip" data-bdest="Кировский посёлок · Висячий мост">Висячий мост</button>
               </div>
             </div>
 
@@ -568,10 +697,13 @@
 
             <div class="gift-block">
               <span class="calc-label">Какой тур дарим?</span>
-              <div class="gift-tour-row" id="giftTourRow">
+              <div class="gift-tour-row gift-tour-row--many" id="giftTourRow">
                 <button type="button" class="gift-pill" data-gtour="tour1">1 ч · <span data-bind-price="tour1">3 000 ₽</span></button>
                 <button type="button" class="gift-pill is-active" data-gtour="tour2">2 ч · <span data-bind-price="tour2">6 000 ₽</span></button>
                 <button type="button" class="gift-pill" data-gtour="tour3">3 ч · <span data-bind-price="tour3">8 000 ₽</span></button>
+                <button type="button" class="gift-pill" data-gtour="routeKg">Кам. город · <span data-bind-price="routeKg">12 000 ₽</span></button>
+                <button type="button" class="gift-pill" data-gtour="routeArka">Тал. Арка · <span data-bind-price="routeArka">12 000 ₽</span></button>
+                <button type="button" class="gift-pill" data-gtour="routeShahta">Нем. шахта · <span data-bind-price="routeShahta">6 000 ₽</span></button>
               </div>
             </div>
 
@@ -581,11 +713,12 @@
             </label>
 
             <div class="gift-block">
-              <span class="calc-label">Поздравление</span>
+              <span class="calc-label">Повод и подложка сертификата (меняет фон!)</span>
               <div class="gift-presets" id="giftPresets">
-                <button type="button" class="preset-chip is-active" data-wish="С Новым годом! За яркими эмоциями в тайге">С Новым годом!</button>
-                <button type="button" class="preset-chip" data-wish="С днём рождения! Покори вершины Губахи">С днём рождения!</button>
-                <button type="button" class="preset-chip" data-wish="Пора в зимнюю сказку Урала!">За эмоциями!</button>
+                <button type="button" class="preset-chip is-active" data-wish="С Новым годом! За яркими эмоциями в тайге" data-bg="snow-1-view.jpg">🎄 С Новым годом!</button>
+                <button type="button" class="preset-chip" data-wish="С днём рождения! Покори вершины Губахи" data-bg="rud-3-sunset.jpg">🎂 С днём рождения!</button>
+                <button type="button" class="preset-chip" data-wish="Пора в зимнюю сказку Урала!" data-bg="snow-4-column.jpg">🔥 За эмоциями!</button>
+                <button type="button" class="preset-chip" data-wish="Путешествие в скальный Каменный город!" data-bg="kg-3-turtle.jpg">🏔 Каменный город</button>
               </div>
               <input type="text" id="giftWish" class="gift-wish-input" maxlength="64" value="С Новым годом! За яркими эмоциями в тайге" />
             </div>
@@ -593,7 +726,7 @@
 
           <div class="gift-stage">
             <div class="cert-card" id="certCard">
-              <img src="hero-crest.jpg" alt="" class="cert-card__bg" id="certBgImg" />
+              <img src="snow-1-view.jpg" alt="" class="cert-card__bg" id="certBgImg" />
               <div class="cert-card__scrim"></div>
               <div class="cert-card__inner">
                 <div class="cert-card__head">
@@ -760,8 +893,24 @@
             <input type="number" id="cfgTour3" step="100" />
           </label>
           <label class="modal-field">
-            <span>Пассажир 3ч (₽)</span>
+            <span>Пассажир 3ч+ (₽)</span>
             <input type="number" id="cfgPass3" step="100" />
+          </label>
+          <label class="modal-field">
+            <span>Каменный город (₽)</span>
+            <input type="number" id="cfgRouteKg" step="500" />
+          </label>
+          <label class="modal-field">
+            <span>Талицкая Арка (₽)</span>
+            <input type="number" id="cfgRouteArka" step="500" />
+          </label>
+          <label class="modal-field">
+            <span>Плотина (₽)</span>
+            <input type="number" id="cfgRoutePlotina" step="500" />
+          </label>
+          <label class="modal-field">
+            <span>Кировский / Шахта (₽)</span>
+            <input type="number" id="cfgRouteKirovsky" step="500" />
           </label>
         </div>
         <label class="modal-field">
@@ -789,6 +938,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
