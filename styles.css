@@ -2539,6 +2539,86 @@ h1, h2, h3, h4 {
   }
 }
 
+.card-inline-video {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000000;
+  display: block;
+}
+
+.videos-duo {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.videos-trio {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.video-card-dark {
+  background: var(--slate);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+}
+
+.video-card-dark__player {
+  background: #0A141D;
+  padding: 12px;
+}
+
+.video-card-dark__player video {
+  width: 100%;
+  height: 360px;
+  border-radius: 12px;
+  background: #000000;
+  display: block;
+  object-fit: contain;
+}
+
+.video-card-dark__body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.video-card-dark__body .section-kicker {
+  color: #FFB08F;
+  margin-bottom: 0;
+}
+
+.video-card-dark__body h3 {
+  color: #FFFFFF;
+  font-size: 20px;
+}
+
+.video-card-dark__body p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.video-card-dark__body .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 980px) {
+  .videos-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* BOOKING DESTINATION CHIPS */
 .dest-select-row {
   display: flex;

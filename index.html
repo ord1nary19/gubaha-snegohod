@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2313222E'/%3E%3Cpath d='M12 46L28 20L38 35L44 26L54 46H12Z' fill='none' stroke='%23E05A2B' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <!-- HEADER -->
@@ -168,7 +168,7 @@
               <button type="button" class="dest-thumb" data-src="pov-trail.jpg" aria-label="Вид с руля в лесу"><img src="pov-trail.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="snow-3-forest.jpg" aria-label="Сказочный заснеженный лес"><img src="snow-3-forest.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="frost-forest.jpg" aria-label="Снежные арки"><img src="frost-forest.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="snow-2-trail.jpg" aria-label="Солнечная трасса"><img src="snow-2-trail.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb dest-thumb--video" data-video="light-video.mp4" data-poster="rud-2-ridge.jpg" aria-label="Смотреть видео маршрута Лайт">▶ Видео</button>
             </div>
             <div class="tour-card__body">
               <div class="tour-card__title-row">
@@ -277,15 +277,15 @@
           <article class="dest-card dest-card--wide" data-dest="Каменный город">
             <div class="dest-card__media">
               <img src="kg-3-turtle.jpg" alt="Тур Каменный город — скалы и снежный лабиринт" class="dest-main-img" loading="lazy" />
-              <span class="dest-badge dest-badge--fire">Тур · до 5 часов · 40 км</span>
-              <span class="dest-count">8 фото</span>
+              <span class="dest-badge dest-badge--fire">Тур · до 5 часов · 40 км · ▶ Видео</span>
+              <span class="dest-count">8 фото + видео</span>
             </div>
             <div class="dest-thumbs">
               <button type="button" class="dest-thumb is-active" data-src="kg-3-turtle.jpg" aria-label="Скала Черепаха"><img src="kg-3-turtle.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="kg-4-pano.jpg" aria-label="Панорама Каменного города"><img src="kg-4-pano.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="kg-2-street.jpg" aria-label="Каменная улица"><img src="kg-2-street.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="kg-6-arch.jpg" aria-label="Каменный коридор"><img src="kg-6-arch.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="kg-7-giant.jpg" aria-label="Гигантские скалы"><img src="kg-7-giant.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb dest-thumb--video" data-video="kg-video.mp4" data-poster="kg-3-turtle.jpg" aria-label="Смотреть видео Каменного города">▶ Видео</button>
             </div>
             <div class="dest-card__body">
               <div class="dest-title-row">
@@ -375,7 +375,7 @@
             <div class="dest-thumbs">
               <button type="button" class="dest-thumb is-active" data-src="most-1-bridge.jpg" aria-label="Висячий мост зимой"><img src="most-1-bridge.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="most-2-cliffs.jpg" aria-label="Вид на скалы с моста"><img src="most-2-cliffs.jpg" alt="" loading="lazy" /></button>
-              <a href="#bridgeVideoBox" class="dest-thumb dest-thumb--video" aria-label="Смотреть видео с Висячего моста">▶ Видео</a>
+              <button type="button" class="dest-thumb dest-thumb--video" data-video="most-video.mp4" data-poster="most-1-bridge.jpg" aria-label="Смотреть видео с Висячего моста">▶ Видео</button>
             </div>
             <div class="dest-card__body">
               <div class="dest-title-row">
@@ -461,7 +461,7 @@
               <button type="button" class="dest-thumb" data-src="rud-2-ridge.jpg" aria-label="Заснеженный хребет"><img src="rud-2-ridge.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="rud-1-riders.jpg" aria-label="Райдеры на вершине"><img src="rud-1-riders.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="snow-4-column.jpg" aria-label="Колонна по хребту"><img src="snow-4-column.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="snow-2-trail.jpg" aria-label="Снежная тропа"><img src="snow-2-trail.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb dest-thumb--video" data-video="light-video.mp4" data-poster="rud-2-ridge.jpg" aria-label="Смотреть видео с Рудянского хребта">▶ Видео</button>
             </div>
             <div class="dest-card__body">
               <div class="dest-title-row">
@@ -503,21 +503,48 @@
 
         <div class="gallery-grid" id="galleryGrid"></div>
 
-        <!-- LIVE VIDEO FROM KIROVSKY BRIDGE -->
-        <div class="video-feature" id="bridgeVideoBox">
-          <div class="video-feature__copy">
-            <span class="section-kicker">Живое видео с маршрута</span>
-            <h3>Кировский посёлок · Висячий мост</h3>
-            <p>Никаких фильтров — так выглядят наши выезды вживую. Нажмите Play, чтобы почувствовать атмосферу зимнего Урала.</p>
-            <div class="video-feature__actions">
-              <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="routeKirovsky">Выбрать Кировский · 6 000 ₽</button>
-              <button type="button" class="btn btn--outline btn--sm js-max-link">Спросить в MAX</button>
+        <!-- LIVE VIDEOS FROM ROUTES (KAMENNY GOROD + BRIDGE + RIDGE/LIGHT) -->
+        <div class="videos-duo videos-trio" id="bridgeVideoBox">
+          <div class="video-card-dark">
+            <div class="video-card-dark__player">
+              <video controls playsinline preload="none" poster="kg-6-arch.jpg" aria-label="Видео из Каменного города">
+                <source src="kg-video.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="video-card-dark__body">
+              <span class="section-kicker">Живое видео · до 5 ч · 40 км · 12 000 ₽</span>
+              <h3>Тур «Каменный город»</h3>
+              <p>Настоящие зимние улочки между гигантских уральских скал — посмотрите вживую.</p>
+              <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="routeKg">Выбрать · 12 000 ₽</button>
             </div>
           </div>
-          <div class="video-feature__player">
-            <video controls playsinline preload="none" poster="most-1-bridge.jpg" aria-label="Видео с Висячего моста в Кировском посёлке">
-              <source src="most-video.mp4" type="video/mp4" />
-            </video>
+
+          <div class="video-card-dark">
+            <div class="video-card-dark__player">
+              <video controls playsinline preload="none" poster="most-1-bridge.jpg" aria-label="Видео с Висячего моста в Кировском посёлке">
+                <source src="most-video.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="video-card-dark__body">
+              <span class="section-kicker">Живое видео · 2 ч · 15 км · 6 000 ₽</span>
+              <h3>Кировский · Висячий мост</h3>
+              <p>Подвесной мост через замёрзшую реку у скал — без фильтров, как на выезде.</p>
+              <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="routeKirovsky">Выбрать · 6 000 ₽</button>
+            </div>
+          </div>
+
+          <div class="video-card-dark">
+            <div class="video-card-dark__player">
+              <video controls playsinline preload="none" poster="rud-2-ridge.jpg" aria-label="Видео с маршрута Лайт и Рудянского хребта">
+                <source src="light-video.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="video-card-dark__body">
+              <span class="section-kicker">Живое видео · Лайт / Хребет</span>
+              <h3>Рудянский хребет и тайга</h3>
+              <p>Солнечные снежные вершины и простор на десятки километров вокруг Губахи.</p>
+              <button type="button" class="btn btn--accent btn--sm js-pick-tour" data-tour="tour1">Выбрать 1 ч · 3 000 ₽</button>
+            </div>
           </div>
         </div>
       </div>
@@ -940,6 +967,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

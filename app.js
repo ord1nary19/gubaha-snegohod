@@ -298,17 +298,50 @@
     });
   });
 
-  // Card mini-thumbnail switcher + click main photo to open in lightbox (works on BOTH .tour-card and .dest-card!)
+  // Card mini-thumbnail & inline video switcher + click main photo to open in lightbox
   document.querySelectorAll('.dest-card, .dest-card-inline').forEach((card) => {
+    const mediaBox = card.querySelector('.dest-card__media, .tour-card__media');
     const mainImg = card.querySelector('.dest-main-img');
+
+    function removeInlineVideo() {
+      const existing = mediaBox?.querySelector('.card-inline-video');
+      if (existing) {
+        existing.pause();
+        existing.remove();
+      }
+      if (mainImg) mainImg.hidden = false;
+    }
+
     card.querySelectorAll('.dest-thumb[data-src]').forEach((thumb) => {
       thumb.addEventListener('click', () => {
+        removeInlineVideo();
         const src = thumb.getAttribute('data-src');
         if (mainImg && src) mainImg.src = src;
         card.querySelectorAll('.dest-thumb').forEach((t) => t.classList.remove('is-active'));
         thumb.classList.add('is-active');
       });
     });
+
+    card.querySelectorAll('.dest-thumb[data-video]').forEach((vbtn) => {
+      vbtn.addEventListener('click', () => {
+        if (!mediaBox) return;
+        removeInlineVideo();
+        const vSrc = vbtn.getAttribute('data-video');
+        const vPoster = vbtn.getAttribute('data-poster') || '';
+        const vid = document.createElement('video');
+        vid.className = 'card-inline-video';
+        vid.src = vSrc;
+        if (vPoster) vid.poster = vPoster;
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.autoplay = true;
+        if (mainImg) mainImg.hidden = true;
+        mediaBox.appendChild(vid);
+        card.querySelectorAll('.dest-thumb').forEach((t) => t.classList.remove('is-active'));
+        vbtn.classList.add('is-active');
+      });
+    });
+
     if (mainImg) {
       mainImg.style.cursor = 'pointer';
       mainImg.addEventListener('click', () => {
