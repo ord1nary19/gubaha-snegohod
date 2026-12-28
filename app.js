@@ -422,7 +422,7 @@
     withPass: false,
     recipient: 'Для Максима',
     wish: 'С Новым годом! За яркими эмоциями в тайге',
-    bg: 'snow-1-view.jpg'
+    bg: 'cert-sled.jpg'
   };
 
   const giftRecipientInput = document.getElementById('giftRecipient');
@@ -582,7 +582,7 @@
         showToast('Сохраните скриншот сертификата или нажмите «Оформить»');
       }
     };
-    img.src = giftState.bg || 'snow-1-view.jpg';
+    img.src = giftState.bg || 'cert-sled.jpg';
   });
 
   /* ---------------- 36-PHOTO FILTERED GALLERY + LIGHTBOX ---------------- */
@@ -596,9 +596,11 @@
     { src: 'kg-5-slit.jpg', cap: 'Каменный город · узкая тропа в лабиринте', cat: 'kg' },
     { src: 'kg-1-canyon.jpg', cap: 'Каменный город · проход в каменный лабиринт', cat: 'kg' },
     { src: 'kg-8-ridge.jpg', cap: 'Каменный город · закатный свет на снежных елях', cat: 'kg' },
-    // Талицкая Арка (2)
+    // Талицкая Арка (4)
+    { src: 'arka-3-sun.jpg', cap: 'Талицкая Арка · солнечные лучи над скальным сводом', cat: 'arka', best: true },
     { src: 'arka-1.jpg', cap: 'Талицкая Арка · команда внутри природного свода', cat: 'arka', best: true },
     { src: 'arka-2.jpg', cap: 'Талицкая Арка · вид сквозь каменную арку на тайгу', cat: 'arka', best: true },
+    { src: 'arka-4-wall.jpg', cap: 'Талицкая Арка · мощь древней каменной породы', cat: 'arka' },
     // Sunny snowmobiles & trail (6)
     { src: 'snow-1-view.jpg', cap: 'Панорама бескрайней уральской тайги со смотровой', cat: 'snow', best: true },
     { src: 'snow-4-column.jpg', cap: 'Колонна снегоходов по заснеженному хребту', cat: 'snow', best: true, wide: true },

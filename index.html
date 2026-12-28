@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2313222E'/%3E%3Cpath d='M12 46L28 20L38 35L44 26L54 46H12Z' fill='none' stroke='%23E05A2B' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- HEADER -->
@@ -51,7 +51,7 @@
       <div class="container mobile-menu__inner">
         <a href="#tours">Тарифы на 1, 2 и 3 часа</a>
         <a href="#destinations">7 фирменных маршрутов</a>
-        <a href="#gallery">36 реальных фото + видео</a>
+        <a href="#gallery">38 реальных фото + видео</a>
         <a href="#booking">Быстрая запись</a>
         <a href="#gift">Подарочный сертификат</a>
         <a href="#location">Адрес и контакты</a>
@@ -139,7 +139,7 @@
             </div>
             <p>Короткий инструктаж за 5 минут перед выездом — управлять сможет каждый.</p>
             <div class="hero-pov__foot">
-              <a href="#gallery" class="hero-pov__link">Смотреть 36 фото и видео →</a>
+              <a href="#gallery" class="hero-pov__link">Смотреть 38 фото и видео →</a>
             </div>
           </div>
         </aside>
@@ -308,13 +308,15 @@
           <!-- 2. ТУР «ТАЛИЦКАЯ АРКА» (до 6 ч · 12 000 ₽) -->
           <article class="dest-card dest-card--wide" data-dest="Талицкая Арка">
             <div class="dest-card__media">
-              <img src="arka-1.jpg" alt="Тур Талицкая Арка — природная каменная арка в тайге" class="dest-main-img" loading="lazy" />
+              <img src="arka-3-sun.jpg" alt="Тур Талицкая Арка — природная каменная арка в тайге" class="dest-main-img" loading="lazy" />
               <span class="dest-badge dest-badge--fire">Тур · до 6 часов</span>
-              <span class="dest-count">2 фото</span>
+              <span class="dest-count">4 фото</span>
             </div>
             <div class="dest-thumbs">
-              <button type="button" class="dest-thumb is-active" data-src="arka-1.jpg" aria-label="Группа под Талицкой Аркой"><img src="arka-1.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb is-active" data-src="arka-3-sun.jpg" aria-label="Талицкая Арка в солнечных лучах"><img src="arka-3-sun.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="arka-1.jpg" aria-label="Группа под Талицкой Аркой"><img src="arka-1.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="arka-2.jpg" aria-label="Вид сквозь Талицкую Арку"><img src="arka-2.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="arka-4-wall.jpg" aria-label="Каменный свод Талицкой Арки"><img src="arka-4-wall.jpg" alt="" loading="lazy" /></button>
             </div>
             <div class="dest-card__body">
               <div class="dest-title-row">
@@ -477,26 +479,26 @@
       </div>
     </section>
 
-    <!-- 36 REAL PHOTOS + BRIDGE VIDEO GALLERY WITH LOCATION FILTERS -->
+    <!-- 38 REAL PHOTOS + BRIDGE VIDEO GALLERY WITH LOCATION FILTERS -->
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">36 реальных фото и видео с наших выездов</span>
+          <span class="section-kicker">38 реальных фото и видео с наших выездов</span>
           <h2>Посмотрите, какие виды ждут вас на маршрутах</h2>
           <p>Переключайте локации ниже или нажмите на любое фото, чтобы открыть его во весь экран.</p>
         </div>
 
         <div class="gal-filters" id="galFilters" role="tablist" aria-label="Фильтр фото по локациям">
-          <button type="button" class="gal-pill is-active" data-gcat="best">Лучшие (14)</button>
+          <button type="button" class="gal-pill is-active" data-gcat="best">Лучшие (15)</button>
           <button type="button" class="gal-pill" data-gcat="kg">Каменный город (8)</button>
-          <button type="button" class="gal-pill" data-gcat="arka">Талицкая Арка (2)</button>
+          <button type="button" class="gal-pill" data-gcat="arka">Талицкая Арка (4)</button>
           <button type="button" class="gal-pill" data-gcat="snow">Снегоходы (6)</button>
           <button type="button" class="gal-pill" data-gcat="shahta">Немецкая шахта (4)</button>
           <button type="button" class="gal-pill" data-gcat="usva">Усьва Столбы (3)</button>
           <button type="button" class="gal-pill" data-gcat="rud">Рудянский хребет (3)</button>
           <button type="button" class="gal-pill" data-gcat="most">Висячий мост (2)</button>
           <button type="button" class="gal-pill" data-gcat="crest">Крестовая и Плотина (8)</button>
-          <button type="button" class="gal-pill" data-gcat="all">Все 36 фото</button>
+          <button type="button" class="gal-pill" data-gcat="all">Все 38 фото</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid"></div>
@@ -715,7 +717,7 @@
             <div class="gift-block">
               <span class="calc-label">Повод и подложка сертификата (меняет фон!)</span>
               <div class="gift-presets" id="giftPresets">
-                <button type="button" class="preset-chip is-active" data-wish="С Новым годом! За яркими эмоциями в тайге" data-bg="snow-1-view.jpg">🎄 С Новым годом!</button>
+                <button type="button" class="preset-chip is-active" data-wish="С Новым годом! За яркими эмоциями в тайге" data-bg="cert-sled.jpg">🎄 С Новым годом!</button>
                 <button type="button" class="preset-chip" data-wish="С днём рождения! Покори вершины Губахи" data-bg="rud-3-sunset.jpg">🎂 С днём рождения!</button>
                 <button type="button" class="preset-chip" data-wish="Пора в зимнюю сказку Урала!" data-bg="snow-4-column.jpg">🔥 За эмоциями!</button>
                 <button type="button" class="preset-chip" data-wish="Путешествие в скальный Каменный город!" data-bg="kg-3-turtle.jpg">🏔 Каменный город</button>
@@ -726,7 +728,7 @@
 
           <div class="gift-stage">
             <div class="cert-card" id="certCard">
-              <img src="snow-1-view.jpg" alt="" class="cert-card__bg" id="certBgImg" />
+              <img src="cert-sled.jpg" alt="" class="cert-card__bg" id="certBgImg" />
               <div class="cert-card__scrim"></div>
               <div class="cert-card__inner">
                 <div class="cert-card__head">
@@ -938,6 +940,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

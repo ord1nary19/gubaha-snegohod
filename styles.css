@@ -2515,7 +2515,13 @@ h1, h2, h3, h4 {
 }
 
 .gift-tour-row--many {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gift-tour-row--many .gift-pill {
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 10px 10px;
 }
 
 .tour-card .dest-thumbs {
