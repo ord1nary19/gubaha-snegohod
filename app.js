@@ -703,7 +703,9 @@
     // Кировский посёлок · Висячий мост (2)
     { src: 'most-1-bridge.jpg', cap: 'Кировский посёлок · Висячий мост через зимнюю реку', cat: 'most', best: true },
     { src: 'most-2-cliffs.jpg', cap: 'Кировский посёлок · заснеженные скалы у моста', cat: 'most' },
-    // Гора Крестовая, Плотина и Косьва (7)
+    // Гора Крестовая, Плотина и Косьва (9)
+    { src: 'krest-1-cross.jpg', cap: 'Гора Крестовая · вершина с поклонным крестом над Губахой', cat: 'crest', best: true },
+    { src: 'krest-2-sunrise.jpg', cap: 'Гора Крестовая · зимний рассвет над скальным хребтом', cat: 'crest' },
     { src: 'kosva-bend.jpg', cap: 'Панорама излучины реки Косьвы · маршрут Плотина', cat: 'crest', wide: true },
     { src: 'pov-trail.jpg', cap: 'Вид с руля в сказочном лесу', cat: 'crest', forest: true },
     { src: 'kosva-panorama.jpg', cap: 'Вид с Ладейной горы на долину Косьвы', cat: 'crest' },

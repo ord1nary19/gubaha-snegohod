@@ -2027,6 +2027,10 @@ h1, h2, h3, h4 {
   object-position: center 35%;
 }
 
+.dest-main-img--krest {
+  object-position: center 44%;
+}
+
 /* LIGHTBOX */
 .lightbox {
   position: fixed;

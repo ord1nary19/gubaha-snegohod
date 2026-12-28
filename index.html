@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2313222E'/%3E%3Cpath d='M7 46L23 23L27 27L35 16L43 26L46 23L58 46L44 37L44 43L34 30L29 35L38 44L23 36L21 44L17 37Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- HEADER -->
@@ -55,7 +55,7 @@
       <div class="container mobile-menu__inner">
         <a href="#tours">Тарифы на 1, 2 и 3 часа</a>
         <a href="#destinations">7 фирменных маршрутов</a>
-        <a href="#gallery">38 реальных фото + видео</a>
+        <a href="#gallery">40 реальных фото + видео</a>
         <a href="#booking">Быстрая запись</a>
         <a href="#gift">Подарочный сертификат</a>
         <a href="#location">Адрес и контакты</a>
@@ -163,16 +163,16 @@
           <!-- TOUR 1 -->
           <article class="tour-card dest-card-inline">
             <div class="tour-card__media">
-              <img src="rud-2-ridge.jpg" alt="1 час · Гора Крестовая — Рудянский хребет, золотой свет на снежных скалах" class="dest-main-img dest-main-img--ridge" loading="lazy" />
+              <img src="krest-1-cross.jpg" alt="1 час · Гора Крестовая — вершина с поклонным крестом над Губахой" class="dest-main-img dest-main-img--krest" loading="lazy" />
               <span class="tour-chip">2 места · до 150 кг</span>
               <span class="tour-dist">1 час · до 10 км</span>
             </div>
             <div class="dest-thumbs">
-              <button type="button" class="dest-thumb is-active" data-src="rud-2-ridge.jpg" aria-label="Рудянский хребет · Гора Крестовая"><img src="rud-2-ridge.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb is-active" data-src="krest-1-cross.jpg" aria-label="Гора Крестовая · вершина с крестом"><img src="krest-1-cross.jpg" alt="" loading="lazy" /></button>
+              <button type="button" class="dest-thumb" data-src="krest-2-sunrise.jpg" aria-label="Гора Крестовая · рассвет на хребте"><img src="krest-2-sunrise.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="snow-6-riders.jpg" aria-label="Райдеры на снегоходах"><img src="snow-6-riders.jpg" alt="" loading="lazy" /></button>
               <button type="button" class="dest-thumb" data-src="snow-3-forest.jpg" aria-label="Сказочный заснеженный лес"><img src="snow-3-forest.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb" data-src="frost-forest.jpg" aria-label="Снежные арки"><img src="frost-forest.jpg" alt="" loading="lazy" /></button>
-              <button type="button" class="dest-thumb dest-thumb--video" data-video="light-video.mp4" data-poster="rud-2-ridge.jpg" aria-label="Смотреть видео маршрута Лайт">▶ Видео</button>
+              <button type="button" class="dest-thumb dest-thumb--video" data-video="light-video.mp4" data-poster="krest-2-sunrise.jpg" aria-label="Смотреть видео маршрута Лайт">▶ Видео</button>
             </div>
             <div class="tour-card__body">
               <div class="tour-card__title-row">
@@ -487,13 +487,13 @@
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">38 реальных фото и видео с наших выездов</span>
+          <span class="section-kicker">40 реальных фото и видео с наших выездов</span>
           <h2>Посмотрите, какие виды ждут вас на маршрутах</h2>
           <p>Переключайте локации ниже или нажмите на любое фото, чтобы открыть его во весь экран.</p>
         </div>
 
         <div class="gal-filters" id="galFilters" role="tablist" aria-label="Фильтр фото по локациям">
-          <button type="button" class="gal-pill is-active" data-gcat="best">Лучшие (15)</button>
+          <button type="button" class="gal-pill is-active" data-gcat="best">Лучшие (16)</button>
           <button type="button" class="gal-pill" data-gcat="kg">Каменный город (8)</button>
           <button type="button" class="gal-pill" data-gcat="arka">Талицкая Арка (4)</button>
           <button type="button" class="gal-pill" data-gcat="snow">Снегоходы (6)</button>
@@ -501,8 +501,8 @@
           <button type="button" class="gal-pill" data-gcat="usva">Усьва Столбы (3)</button>
           <button type="button" class="gal-pill" data-gcat="rud">Рудянский хребет (4)</button>
           <button type="button" class="gal-pill" data-gcat="most">Висячий мост (2)</button>
-          <button type="button" class="gal-pill" data-gcat="crest">Крестовая и Плотина (7)</button>
-          <button type="button" class="gal-pill" data-gcat="all">Все 38 фото</button>
+          <button type="button" class="gal-pill" data-gcat="crest">Крестовая и Плотина (9)</button>
+          <button type="button" class="gal-pill" data-gcat="all">Все 40 фото</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid"></div>
@@ -1024,6 +1024,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
