@@ -1,13 +1,13 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'gubaha_snegohod_cfg_v18';
+  const STORAGE_KEY = 'gubaha_snegohod_cfg_v19';
   const ADMIN_PIN = '5959';
 
   const DEFAULT_CONFIG = {
     brandName: 'ДОЛИНА ПРОКАТ',
-    startAddr: 'Старт: ул. Суворова, 3',
-    startAddrShort: 'ул. Суворова, 3',
+    startAddr: 'Пермский край, г. Губаха, ул. Суворова, 3',
+    startAddrShort: 'Пермский край, г. Губаха, ул. Суворова, 3',
     phoneDisplay: '8 952 646-24-24',
     phoneHref: 'tel:+79526462424',
     maxUrl: '',
@@ -467,7 +467,7 @@
     const timeVal = document.getElementById('bookTime').value;
 
     lastBookingText = [
-      'Заявка на снегоходный тур — ДОЛИНА ПРОКАТ (Губаха, ул. Суворова, 3):',
+      'Заявка на снегоходный тур — ДОЛИНА ПРОКАТ (Пермский край, г. Губаха, ул. Суворова, 3):',
       `• Тур: ${meta.name}`,
       calcState.destination ? `• Интересующая локация: ${calcState.destination}` : null,
       `• Снегоходов: ${calcState.sleds}, вторых пассажиров: ${calcState.passengers}`,
@@ -647,8 +647,8 @@
       ctx.font = '800 44px Onest, sans-serif';
       ctx.fillText(rub(total), canvas.width - 72, 562);
       ctx.fillStyle = 'rgba(255,255,255,0.8)';
-      ctx.font = '600 20px Manrope, sans-serif';
-      ctx.fillText(`Губаха, ул. Суворова, 3 · ${config.phoneDisplay}`, canvas.width - 72, 600);
+      ctx.font = '600 18px Manrope, sans-serif';
+      ctx.fillText(`Пермский край, г. Губаха, ул. Суворова, 3 · ${config.phoneDisplay}`, canvas.width - 72, 600);
 
       try {
         const link = document.createElement('a');
