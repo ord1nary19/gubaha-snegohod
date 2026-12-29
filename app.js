@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'gubaha_snegohod_cfg_v12';
+  const STORAGE_KEY = 'gubaha_snegohod_cfg_v17';
   const ADMIN_PIN = '5959';
 
   const DEFAULT_CONFIG = {
@@ -12,7 +12,7 @@
     phoneHref: 'tel:+79526462424',
     maxUrl: '',
     vkUrl: 'https://vk.com/club212830117',
-    tour1: 3000,
+    tour1: 3500,
     pass1: 500,
     tour2: 6000,
     pass2: 1000,
