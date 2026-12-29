@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'gubaha_snegohod_cfg_v17';
+  const STORAGE_KEY = 'gubaha_snegohod_cfg_v18';
   const ADMIN_PIN = '5959';
 
   const DEFAULT_CONFIG = {
@@ -11,7 +11,7 @@
     phoneDisplay: '8 952 646-24-24',
     phoneHref: 'tel:+79526462424',
     maxUrl: '',
-    vkUrl: 'https://vk.com/club212830117',
+    vkUrl: 'https://vk.com/gubahaprokatdolina',
     tour1: 3500,
     pass1: 500,
     tour2: 6000,
